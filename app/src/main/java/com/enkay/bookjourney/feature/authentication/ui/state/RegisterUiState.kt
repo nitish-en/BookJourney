@@ -14,5 +14,4 @@ data class RegisterUiState(
 
     val error: String? = null,
 
-    val registrationSuccessful: Boolean = false
 )

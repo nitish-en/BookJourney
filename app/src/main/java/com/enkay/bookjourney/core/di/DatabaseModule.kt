@@ -1,0 +1,42 @@
+package com.enkay.bookjourney.core.di
+
+import android.content.Context
+import androidx.room.Room
+import com.enkay.bookjourney.data.local.database.BookJourneyDatabase
+import com.enkay.bookjourney.feature.authentication.data.dao.UserDao
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object DatabaseModule {
+
+    @Provides
+    @Singleton
+    fun provideDatabase(
+        @ApplicationContext context: Context
+    ): BookJourneyDatabase {
+
+        return Room.databaseBuilder(
+            context,
+            BookJourneyDatabase::class.java,
+            "book_journey.db"
+        )
+            .fallbackToDestructiveMigration(false)
+            .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideUserDao(
+        database: BookJourneyDatabase
+    ): UserDao {
+
+        return database.userDao()
+
+    }
+}

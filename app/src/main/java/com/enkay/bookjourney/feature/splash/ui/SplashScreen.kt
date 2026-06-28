@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -51,7 +51,7 @@ fun SplashScreen(
     ) {
 
         Icon(
-            imageVector = Icons.Rounded.MenuBook,
+            imageVector = Icons.AutoMirrored.Rounded.MenuBook,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary
         )

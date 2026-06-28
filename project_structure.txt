@@ -1,0 +1,131 @@
+| | | | |____com
+| | | | | |____enkay
+| | | | | | |____bookjourney
+| | | | | | | |____feature
+| | | | | | | | |____onboarding
+| | | | | | | | | |____viewmodel
+| | | | | | | | | |____ui
+| | | | | | | | | |____navigation
+| | | | | | | | | |____data
+| | | | | | | | |____knowledge
+| | | | | | | | | |____viewmodel
+| | | | | | | | | |____ui
+| | | | | | | | | |____navigation
+| | | | | | | | | |____data
+| | | | | | | | |____growth
+| | | | | | | | | |____viewmodel
+| | | | | | | | | |____ui
+| | | | | | | | | |____navigation
+| | | | | | | | | |____data
+| | | | | | | | |____reflection
+| | | | | | | | | |____viewmodel
+| | | | | | | | | |____ui
+| | | | | | | | | |____navigation
+| | | | | | | | | |____data
+| | | | | | | | |____reading
+| | | | | | | | | |____viewmodel
+| | | | | | | | | |____ui
+| | | | | | | | | |____navigation
+| | | | | | | | | |____data
+| | | | | | | | |____statistics
+| | | | | | | | | |____SplashViewModel.kt
+| | | | | | | | | |____viewmodel
+| | | | | | | | | |____ui
+| | | | | | | | | |____navigation
+| | | | | | | | | |____data
+| | | | | | | | |____splash
+| | | | | | | | | |____viewmodel
+| | | | | | | | | |____ui
+| | | | | | | | | | |____SplashScreen.kt
+| | | | | | | | | |____navigation
+| | | | | | | | | |____data
+| | | | | | | | |____profile
+| | | | | | | | | |____viewmodel
+| | | | | | | | | |____ui
+| | | | | | | | | |____navigation
+| | | | | | | | | |____data
+| | | | | | | | |____dashboard
+| | | | | | | | | |____viewmodel
+| | | | | | | | | |____ui
+| | | | | | | | | | |____DashboardScreen.kt
+| | | | | | | | | |____navigation
+| | | | | | | | | |____data
+| | | | | | | | |____settings
+| | | | | | | | | |____viewmodel
+| | | | | | | | | |____ui
+| | | | | | | | | |____navigation
+| | | | | | | | | |____data
+| | | | | | | | |____library
+| | | | | | | | | |____viewmodel
+| | | | | | | | | |____ui
+| | | | | | | | | |____navigation
+| | | | | | | | | |____data
+| | | | | | | | |____authentication
+| | | | | | | | | |____viewmodel
+| | | | | | | | | |____ui
+| | | | | | | | | | |____component
+| | | | | | | | | | |____viewmodel
+| | | | | | | | | | | |____RegisterViewModel.kt
+| | | | | | | | | | |____screen
+| | | | | | | | | | | |____LoginScreen.kt
+| | | | | | | | | | | |____RegisterScreen.kt
+| | | | | | | | | | |____state
+| | | | | | | | | | | |____RegisterUiState.kt
+| | | | | | | | | |____navigation
+| | | | | | | | | |____data
+| | | | | | | | | | |____model
+| | | | | | | | | | | |____RegisterUser.kt
+| | | | | | | | | | |____dao
+| | | | | | | | | | | |____UserDao.kt
+| | | | | | | | | | |____entity
+| | | | | | | | | | | |____UserEntity.kt
+| | | | | | | | | | |____repository
+| | | | | | | | | | | |____UserRepositoryImpl.kt
+| | | | | | | | | | | |____UserRepository.kt
+| | | | | | | |____core
+| | | | | | | | |____constants
+| | | | | | | | |____util
+| | | | | | | | |____notification
+| | | | | | | | |____common
+| | | | | | | | |____design
+| | | | | | | | | |____component
+| | | | | | | | | | |____BookJourneyTextField.kt
+| | | | | | | | | |____theme
+| | | | | | | | | | |____Shape.kt
+| | | | | | | | | | |____BookJourneyTheme.kt
+| | | | | | | | | | |____Typography.kt
+| | | | | | | | | | |____Color.kt
+| | | | | | | | | |____icon
+| | | | | | | | | |____color
+| | | | | | | | | |____shape
+| | | | | | | | | |____typography
+| | | | | | | | |____security
+| | | | | | | | | |____PasswordUtils.kt
+| | | | | | | | |____extension
+| | | | | | | | |____navigation
+| | | | | | | | | |____Routes.kt
+| | | | | | | | | |____BookJourneyNavGraph.kt
+| | | | | | | | |____validation
+| | | | | | | |____domain
+| | | | | | | | |____model
+| | | | | | | | |____usecase
+| | | | | | | | |____repository
+| | | | | | | |____MainActivity.kt
+| | | | | | | |____ai
+| | | | | | | | |____prompt
+| | | | | | | | |____model
+| | | | | | | | |____engine
+| | | | | | | | |____service
+| | | | | | | | |____repository
+| | | | | | | |____data
+| | | | | | | | |____mapper
+| | | | | | | | |____source
+| | | | | | | | |____datastore
+| | | | | | | | |____local
+| | | | | | | | | |____database
+| | | | | | | | | | |____BookJourneyDatabase.kt
+| | | | | | | | | |____converter
+| | | | | | | | | |____relation
+| | | | | | | | | |____provider
+| | | | | | | | | | |____DatabaseProvider.kt
+| | | | | | | |____worker

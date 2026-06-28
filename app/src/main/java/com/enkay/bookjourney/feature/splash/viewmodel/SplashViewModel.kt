@@ -1,6 +1,7 @@
 package com.enkay.bookjourney.feature.splash.viewmodel
 
 import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,7 +14,7 @@ class SplashViewModel : ViewModel() {
         _isLoadingComplete.asStateFlow()
 
     suspend fun finishLoading() {
-        kotlinx.coroutines.delay(2000)
+        delay(2000)
         _isLoadingComplete.value = true
     }
 }

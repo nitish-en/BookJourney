@@ -2,8 +2,8 @@ package com.enkay.bookjourney.data.local.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import com.enkay.bookjourney.data.local.dao.UserDao
-import com.enkay.bookjourney.data.local.entity.UserEntity
+import com.enkay.bookjourney.feature.authentication.data.dao.UserDao
+import com.enkay.bookjourney.feature.authentication.data.entity.UserEntity
 
 @Database(
     entities = [

@@ -1,4 +1,4 @@
-package com.enkay.bookjourney.data.local.entity
+package com.enkay.bookjourney.feature.authentication.data.entity
 
 import androidx.room.Entity
 import androidx.room.Index

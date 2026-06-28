@@ -1,10 +1,10 @@
-package com.enkay.bookjourney.data.local.dao
+package com.enkay.bookjourney.feature.authentication.data.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.enkay.bookjourney.data.local.entity.UserEntity
+import com.enkay.bookjourney.feature.authentication.data.entity.UserEntity
 
 @Dao
 interface UserDao {
