@@ -20,7 +20,15 @@ fun BookJourneyNavGraph() {
     ) {
 
         composable(Routes.SPLASH) {
-            SplashScreen()
+            SplashScreen(
+                onLoadingFinished = {
+                    navController.navigate(Routes.LOGIN) {
+                        popUpTo(Routes.SPLASH) {
+                            inclusive = true
+                        }
+                    }
+                }
+            )
         }
 
         composable(Routes.LOGIN) {

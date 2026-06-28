@@ -4,7 +4,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
-private val BookJourneyColors = lightColorScheme()
+private val BookJourneyColors = lightColorScheme(
+    primary = EmeraldGreen,
+    secondary = RoyalBlue,
+    tertiary = Gold,
+    background = Background,
+    surface = Surface,
+    onBackground = OnBackground,
+    onSurface = OnSurface
+)
 
 @Composable
 fun BookJourneyTheme(
