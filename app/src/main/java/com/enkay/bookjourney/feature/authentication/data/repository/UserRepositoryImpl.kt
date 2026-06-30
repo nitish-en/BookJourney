@@ -2,9 +2,9 @@ package com.enkay.bookjourney.feature.authentication.data.repository
 
 import com.enkay.bookjourney.core.security.PasswordUtils
 import com.enkay.bookjourney.feature.authentication.data.dao.UserDao
-import com.enkay.bookjourney.feature.authentication.data.entity.UserEntity
 import com.enkay.bookjourney.feature.authentication.data.mapper.UserMapper
 import com.enkay.bookjourney.domain.model.RegisterUser
+import com.enkay.bookjourney.domain.model.User
 import com.enkay.bookjourney.domain.repository.UserRepository
 import javax.inject.Inject
 
@@ -26,27 +26,34 @@ class UserRepositoryImpl @Inject constructor(
 
     override suspend fun getUserByUsername(
         username: String
-    ): UserEntity? {
+    ): User? {
 
-        return userDao.getUserByUsername(username)
+        return userDao
+            .getUserByUsername(username)
+            ?.let(UserMapper::toDomain)
 
     }
 
     override suspend fun login(
         username: String,
         password: String
-    ): UserEntity? {
+    ): User? {
 
-        val user = userDao.getUserByUsername(username)
+        val entity = userDao.getUserByUsername(username)
             ?: return null
 
         val hashedPassword = PasswordUtils.hash(password)
 
-        return if (user.passwordHash == hashedPassword) {
-            user
+        return if (entity.passwordHash == hashedPassword) {
+
+            UserMapper.toDomain(entity)
+
         } else {
+
             null
+
         }
+
     }
 
 }

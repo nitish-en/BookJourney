@@ -9,60 +9,91 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.enkay.bookjourney.feature.splash.viewmodel.SplashViewModel
-import kotlinx.coroutines.launch
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.enkay.bookjourney.feature.splash.ui.event.SplashUiEvent
+import com.enkay.bookjourney.feature.splash.ui.viewmodel.SplashViewModel
 
 @Composable
 fun SplashScreen(
-    onLoadingFinished: () -> Unit
+
+    onNavigateToLogin: () -> Unit,
+
+    onNavigateToDashboard: () -> Unit
+
 ) {
 
-    val viewModel: SplashViewModel = viewModel()
-
-    val loadingFinished by
-    viewModel.isLoadingComplete.collectAsState()
-
-    val scope = rememberCoroutineScope()
+    val viewModel: SplashViewModel = hiltViewModel()
 
     LaunchedEffect(Unit) {
-        scope.launch {
-            viewModel.finishLoading()
-        }
+
+        viewModel.startSplash()
+
     }
 
-    LaunchedEffect(loadingFinished) {
-        if (loadingFinished) {
-            onLoadingFinished()
+    LaunchedEffect(Unit) {
+
+        viewModel.events.collect { event ->
+
+            when (event) {
+
+                SplashUiEvent.NavigateToLogin -> {
+
+                    onNavigateToLogin()
+
+                }
+
+                SplashUiEvent.NavigateToDashboard -> {
+
+                    onNavigateToDashboard()
+
+                }
+
+            }
+
         }
+
     }
 
     Column(
+
         modifier = Modifier.fillMaxSize(),
+
         verticalArrangement = Arrangement.spacedBy(
             16.dp,
             Alignment.CenterVertically
         ),
+
         horizontalAlignment = Alignment.CenterHorizontally
+
     ) {
 
         Icon(
+
             imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+
             contentDescription = null,
+
             tint = MaterialTheme.colorScheme.primary
+
         )
 
         Text(
+
             text = "BookJourney",
+
             style = MaterialTheme.typography.headlineMedium
+
         )
 
         Text(
+
             text = "Read • Reflect • Grow"
+
         )
 
         CircularProgressIndicator()

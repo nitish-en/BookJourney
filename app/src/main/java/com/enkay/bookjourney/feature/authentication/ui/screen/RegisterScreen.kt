@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.enkay.bookjourney.core.design.component.AuthenticationHeader
 import com.enkay.bookjourney.core.design.component.BookJourneyTextField
 import com.enkay.bookjourney.feature.authentication.ui.event.RegisterUiEvent
 import com.enkay.bookjourney.feature.authentication.ui.viewmodel.RegisterViewModel
@@ -61,24 +62,7 @@ fun RegisterScreen(
             verticalArrangement = Arrangement.Center
         ) {
 
-            Text(
-                text = "📚",
-                style = MaterialTheme.typography.displayMedium
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Text(
-                text = "BookJourney",
-                style = MaterialTheme.typography.headlineMedium
-            )
-
-            Text(
-                text = "Build a Better You",
-                style = MaterialTheme.typography.bodyMedium
-            )
-
-            Spacer(modifier = Modifier.height(40.dp))
+            AuthenticationHeader()
 
             BookJourneyTextField(
                 value = uiState.fullName,
@@ -99,6 +83,7 @@ fun RegisterScreen(
             BookJourneyTextField(
                 value = uiState.password,
                 label = "Password",
+                isPassword = true,
                 onValueChange = viewModel::onPasswordChanged
             )
 
@@ -107,6 +92,7 @@ fun RegisterScreen(
             BookJourneyTextField(
                 value = uiState.confirmPassword,
                 label = "Confirm Password",
+                isPassword = true,
                 onValueChange = viewModel::onConfirmPasswordChanged
             )
 

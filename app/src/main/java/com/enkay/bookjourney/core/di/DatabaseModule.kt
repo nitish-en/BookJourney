@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.enkay.bookjourney.data.local.database.BookJourneyDatabase
 import com.enkay.bookjourney.feature.authentication.data.dao.UserDao
+import com.enkay.bookjourney.feature.library.data.dao.BookDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -28,6 +29,7 @@ object DatabaseModule {
         )
             .fallbackToDestructiveMigration(false)
             .build()
+
     }
 
     @Provides
@@ -39,4 +41,15 @@ object DatabaseModule {
         return database.userDao()
 
     }
+
+    @Provides
+    @Singleton
+    fun provideBookDao(
+        database: BookJourneyDatabase
+    ): BookDao {
+
+        return database.bookDao()
+
+    }
+
 }

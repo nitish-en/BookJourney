@@ -1,7 +1,7 @@
 package com.enkay.bookjourney.domain.repository
 
 import com.enkay.bookjourney.domain.model.RegisterUser
-import com.enkay.bookjourney.feature.authentication.data.entity.UserEntity
+import com.enkay.bookjourney.domain.model.User
 
 interface UserRepository {
 
@@ -11,10 +11,11 @@ interface UserRepository {
 
     suspend fun getUserByUsername(
         username: String
-    ): UserEntity?
+    ): User?
 
     suspend fun login(
         username: String,
         password: String
-    ): UserEntity?
+    ): User?
+
 }

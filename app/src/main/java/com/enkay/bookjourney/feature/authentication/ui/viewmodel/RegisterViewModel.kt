@@ -5,7 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.enkay.bookjourney.core.validation.RegistrationValidationResult
 import com.enkay.bookjourney.core.validation.RegistrationValidator
 import com.enkay.bookjourney.domain.model.RegisterUser
-import com.enkay.bookjourney.domain.repository.UserRepository
+import com.enkay.bookjourney.domain.result.authentication.RegisterResult
+import com.enkay.bookjourney.domain.usecase.authentication.RegisterUserUseCase
 import com.enkay.bookjourney.feature.authentication.ui.state.RegisterUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,7 +21,7 @@ import javax.inject.Inject
 @HiltViewModel
 class RegisterViewModel @Inject constructor(
 
-    private val repository: UserRepository
+    private val registerUserUseCase: RegisterUserUseCase
 
 ) : ViewModel() {
 
@@ -76,41 +77,45 @@ class RegisterViewModel @Inject constructor(
 
                 viewModelScope.launch {
 
-                    val existingUser =
-                        repository.getUserByUsername(
-                            state.username
+                    when (
+
+                        val result = registerUserUseCase(
+
+                            RegisterUser(
+
+                                fullName = state.fullName,
+
+                                username = state.username,
+
+                                password = state.password
+
+                            )
+
                         )
 
-                    if (existingUser != null) {
+                    ) {
 
-                        _uiState.value = state.copy(
-                            error = "Username already exists."
-                        )
+                        RegisterResult.Success -> {
 
-                        return@launch
+                            _uiState.value = state.copy(
+                                error = null
+                            )
+
+                            _events.emit(
+                                RegisterUiEvent.RegistrationSuccess
+                            )
+
+                        }
+
+                        is RegisterResult.Error -> {
+
+                            _uiState.value = state.copy(
+                                error = result.message
+                            )
+
+                        }
+
                     }
-
-                    repository.registerUser(
-
-                        RegisterUser(
-
-                            fullName = state.fullName,
-
-                            username = state.username,
-
-                            password = state.password
-
-                        )
-
-                    )
-
-                    _uiState.value = state.copy(
-                        error = null
-                    )
-
-                    _events.emit(
-                        RegisterUiEvent.RegistrationSuccess
-                    )
 
                 }
 

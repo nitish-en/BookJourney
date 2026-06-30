@@ -10,4 +10,19 @@ object Routes {
 
     const val DASHBOARD = "dashboard"
 
+    const val SETTINGS = "settings"
+
+    const val LIBRARY = "library"
+
+    const val ADD_BOOK = "add_book"
+
+    const val BOOK_DETAILS = "book_details/{bookId}"
+
+    fun bookDetails(bookId: Long): String =
+        "book_details/$bookId"
+
+    const val EDIT_BOOK = "edit_book/{bookId}"
+
+    fun editBook(bookId: Long): String =
+        "edit_book/$bookId"
 }

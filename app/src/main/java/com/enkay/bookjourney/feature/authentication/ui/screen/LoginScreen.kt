@@ -8,32 +8,52 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.enkay.bookjourney.core.design.component.AuthenticationHeader
 import com.enkay.bookjourney.core.design.component.BookJourneyTextField
+import com.enkay.bookjourney.feature.authentication.ui.event.LoginUiEvent
+import com.enkay.bookjourney.feature.authentication.ui.viewmodel.LoginViewModel
 
 @Composable
 fun LoginScreen(
 
-    username: String = "",
+    onLoginSuccess: () -> Unit,
 
-    password: String = "",
+    onRegisterClick: () -> Unit,
 
-    onUsernameChange: (String) -> Unit = {},
+    viewModel: LoginViewModel = hiltViewModel()
 
-    onPasswordChange: (String) -> Unit = {},
+){
+    val uiState by viewModel.uiState.collectAsState()
+    LaunchedEffect(Unit) {
 
-    onLoginClick: () -> Unit = {},
+        viewModel.events.collect { event ->
 
-    onRegisterClick: () -> Unit = {}
+            when (event) {
 
-) {
+                LoginUiEvent.LoginSuccess -> {
+
+                    onLoginSuccess()
+
+                }
+
+            }
+
+        }
+
+    }
 
     Scaffold { padding ->
 
@@ -50,34 +70,19 @@ fun LoginScreen(
 
         ) {
 
-            Text(
-                text = "📚",
-                style = MaterialTheme.typography.displayMedium
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Text(
-                text = "BookJourney",
-                style = MaterialTheme.typography.headlineMedium
-            )
-
-            Text(
-                text = "Continue Your Reading Journey",
-                style = MaterialTheme.typography.bodyMedium
-            )
-
-            Spacer(modifier = Modifier.height(40.dp))
+            AuthenticationHeader()
 
             BookJourneyTextField(
 
-                value = username,
+                value = uiState.username,
 
                 label = "Username",
 
-                modifier = Modifier.fillMaxWidth(),
+                onValueChange = {
 
-                onValueChange = onUsernameChange
+                    viewModel.onUsernameChanged(it)
+
+                }
 
             )
 
@@ -85,29 +90,61 @@ fun LoginScreen(
 
             BookJourneyTextField(
 
-                value = password,
+                value = uiState.password,
 
                 label = "Password",
 
-                modifier = Modifier.fillMaxWidth(),
+                isPassword = true,
 
-                onValueChange = onPasswordChange,
+                onValueChange = {
 
-                isPassword = true
+                    viewModel.onPasswordChanged(it)
+
+                }
 
             )
+
+            uiState.error?.let {
+
+                Spacer(
+                    modifier = Modifier.height(8.dp)
+                )
+
+                Text(
+
+                    text = it,
+
+                    color = MaterialTheme.colorScheme.error
+
+                )
+
+            }
 
             Spacer(modifier = Modifier.height(30.dp))
 
             Button(
 
-                modifier = Modifier.fillMaxWidth(),
+                onClick = {
 
-                onClick = onLoginClick
+                    viewModel.login()
+
+                },
+
+                enabled = !uiState.isLoading,
+
+                modifier = Modifier.fillMaxWidth()
 
             ) {
 
-                Text("Login")
+                if (uiState.isLoading) {
+
+                    CircularProgressIndicator()
+
+                } else {
+
+                    Text("Login")
+
+                }
 
             }
 
@@ -119,7 +156,7 @@ fun LoginScreen(
 
             ) {
 
-                Text("Create Account")
+                Text("Create a new account")
 
             }
 
