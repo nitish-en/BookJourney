@@ -9,6 +9,8 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import com.enkay.bookjourney.domain.repository.ReadingSessionRepository
+import com.enkay.bookjourney.feature.library.data.repository.ReadingSessionRepositoryImpl
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -25,5 +27,13 @@ abstract class RepositoryModule {
     abstract fun bindBookRepository(
         repository: BookRepositoryImpl
     ): BookRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindReadingSessionRepository(
+
+        repository: ReadingSessionRepositoryImpl
+
+    ): ReadingSessionRepository
 
 }

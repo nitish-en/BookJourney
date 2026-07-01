@@ -1,10 +1,14 @@
 package com.enkay.bookjourney.core.di
 
 import com.enkay.bookjourney.domain.usecase.library.AddBookUseCase
+import com.enkay.bookjourney.domain.usecase.library.AddReadingSessionUseCase
 import com.enkay.bookjourney.domain.usecase.library.DeleteBookUseCase
 import com.enkay.bookjourney.domain.usecase.library.GetBookUseCase
 import com.enkay.bookjourney.domain.usecase.library.GetBooksUseCase
+import com.enkay.bookjourney.domain.usecase.library.GetReadingHistoryUseCase
+import com.enkay.bookjourney.domain.usecase.library.GetReadingSessionsUseCase
 import com.enkay.bookjourney.domain.usecase.library.LibraryUseCases
+import com.enkay.bookjourney.domain.usecase.library.RecordReadingSessionUseCase
 import com.enkay.bookjourney.domain.usecase.library.UpdateBookUseCase
 import dagger.Module
 import dagger.Provides
@@ -26,7 +30,15 @@ object LibraryModule {
 
         getBookUseCase: GetBookUseCase,
 
-        getBooksUseCase: GetBooksUseCase
+        getBooksUseCase: GetBooksUseCase,
+
+        addReadingSessionUseCase: AddReadingSessionUseCase,
+
+        getReadingSessionsUseCase: GetReadingSessionsUseCase,
+
+        recordReadingSessionUseCase: RecordReadingSessionUseCase,
+
+        getReadingHistoryUseCase: GetReadingHistoryUseCase
 
     ): LibraryUseCases {
 
@@ -40,7 +52,15 @@ object LibraryModule {
 
             getBook = getBookUseCase,
 
-            getBooks = getBooksUseCase
+            getBooks = getBooksUseCase,
+
+            addReadingSession = addReadingSessionUseCase,
+
+            getReadingSessions = getReadingSessionsUseCase,
+
+            recordReadingSession = recordReadingSessionUseCase,
+
+            getReadingHistory = getReadingHistoryUseCase
 
         )
 

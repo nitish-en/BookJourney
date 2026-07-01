@@ -11,6 +11,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import com.enkay.bookjourney.feature.library.data.dao.ReadingSessionDao
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -49,6 +50,18 @@ object DatabaseModule {
     ): BookDao {
 
         return database.bookDao()
+
+    }
+
+    @Provides
+    @Singleton
+    fun provideReadingSessionDao(
+
+        database: BookJourneyDatabase
+
+    ): ReadingSessionDao {
+
+        return database.readingSessionDao()
 
     }
 

@@ -17,9 +17,9 @@ interface BookRepository {
         book: Book
     )
 
-    suspend fun getBookById(
+    fun observeBook(
         id: Long
-    ): Book?
+    ): Flow<Book?>
 
     fun getAllBooks(): Flow<List<Book>>
 

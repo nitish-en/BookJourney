@@ -2,106 +2,312 @@ package com.enkay.bookjourney.feature.library.ui.screen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.runtime.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.enkay.bookjourney.core.design.component.BookJourneyTextField
-import com.enkay.bookjourney.feature.library.ui.event.EditBookEvent
+import com.enkay.bookjourney.feature.library.ui.component.BookForm
+import com.enkay.bookjourney.feature.library.ui.event.EditBookUiEvent
 import com.enkay.bookjourney.feature.library.ui.viewmodel.EditBookViewModel
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditBookScreen(
 
-    bookId: Long,
     onBookUpdated: () -> Unit,
+
+    onBookDeleted: () -> Unit,
+
     onBack: () -> Unit
 
 ) {
 
-    val viewModel: EditBookViewModel = hiltViewModel()
+    val viewModel: EditBookViewModel =
+        hiltViewModel()
 
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by
+    viewModel.uiState.collectAsState()
 
-    LaunchedEffect(bookId) {
-        viewModel.loadBook(bookId)
+    var showDeleteDialog by remember {
+
+        mutableStateOf(false)
+
     }
 
+
     LaunchedEffect(Unit) {
+
         viewModel.events.collect { event ->
-            if (event is EditBookEvent.Success) {
-                onBookUpdated()
+
+            when (event) {
+
+                EditBookUiEvent.BookUpdated -> {
+
+                    onBookUpdated()
+
+                }
+
+                EditBookUiEvent.BookDeleted -> {
+
+                    onBookDeleted()
+
+                }
+
             }
+
         }
+
+    }
+
+    if (showDeleteDialog) {
+
+        AlertDialog(
+
+            onDismissRequest = {
+
+                showDeleteDialog = false
+
+            },
+
+            title = {
+
+                Text("Delete Book")
+
+            },
+
+            text = {
+
+                Text(
+
+                    "Are you sure you want to delete this book? This action cannot be undone."
+
+                )
+
+            },
+
+            confirmButton = {
+
+                TextButton(
+
+                    onClick = {
+
+                        showDeleteDialog = false
+
+                        viewModel.deleteBook()
+
+                    }
+
+                ) {
+
+                    Text("Delete")
+
+                }
+
+            },
+
+            dismissButton = {
+
+                TextButton(
+
+                    onClick = {
+
+                        showDeleteDialog = false
+
+                    }
+
+                ) {
+
+                    Text("Cancel")
+
+                }
+
+            }
+
+        )
+
     }
 
     Scaffold(
+
         topBar = {
+
             TopAppBar(
-                title = { Text("Edit Book") },
+
+                title = {
+
+                    Text("Edit Book")
+
+                },
+
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, null)
+
+                    IconButton(
+
+                        onClick = onBack
+
+                    ) {
+
+                        Icon(
+
+                            imageVector =
+                                Icons.AutoMirrored.Filled.ArrowBack,
+
+                            contentDescription = null
+
+                        )
+
                     }
+
                 }
+
             )
+
         }
+
     ) { padding ->
 
-        Column(
-            modifier = Modifier
-                .padding(padding)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
+        if (uiState.isLoading) {
 
-            BookJourneyTextField(
-                value = uiState.title,
-                label = "Title",
-                onValueChange = viewModel::onTitleChange
-            )
+            Column(
 
-            BookJourneyTextField(
-                value = uiState.author,
-                label = "Author",
-                onValueChange = viewModel::onAuthorChange
-            )
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
 
-            BookJourneyTextField(
-                value = uiState.totalPages,
-                label = "Total Pages",
-                keyboardType = KeyboardType.Number,
-                onValueChange = viewModel::onTotalPagesChange
-            )
+                verticalArrangement = Arrangement.Center
 
-            BookJourneyTextField(
-                value = uiState.currentPage,
-                label = "Current Page",
-                keyboardType = KeyboardType.Number,
-                onValueChange = viewModel::onCurrentPageChange
-            )
-
-            Button(
-                onClick = viewModel::updateBook,
-                modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Save Changes")
+
+                Text(
+
+                    "Loading..."
+
+                )
+
             }
+
+        } else {
+
+            Column(
+
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .padding(24.dp)
+                    .verticalScroll(
+                        rememberScrollState()
+                    ),
+
+                verticalArrangement =
+                    Arrangement.spacedBy(20.dp)
+
+            ) {
+
+                BookForm(
+
+                    title = uiState.title,
+
+                    author = uiState.author,
+
+                    totalPages = uiState.totalPages,
+
+                    onTitleChanged =
+                        viewModel::onTitleChanged,
+
+                    onAuthorChanged =
+                        viewModel::onAuthorChanged,
+
+                    onTotalPagesChanged =
+                        viewModel::onTotalPagesChanged
+
+                )
+
+                Button(
+
+                    onClick = {
+
+                        viewModel.updateBook()
+
+                    },
+
+                    modifier =
+                        Modifier.fillMaxWidth()
+
+                ) {
+
+                    Text(
+
+                        "Update Book"
+
+                    )
+
+                }
+
+                OutlinedButton(
+
+                    onClick = {
+
+                        showDeleteDialog = true
+
+                    },
+
+                    modifier =
+                        Modifier.fillMaxWidth()
+
+                ) {
+
+                    Text(
+
+                        "Delete Book",
+
+                        color =
+                            MaterialTheme.colorScheme.error
+
+                    )
+
+                }
+
+                uiState.error?.let {
+
+                    Text(
+
+                        text = it,
+
+                        color =
+                            MaterialTheme.colorScheme.error
+
+                    )
+
+                }
+
+            }
+
         }
+
     }
+
 }

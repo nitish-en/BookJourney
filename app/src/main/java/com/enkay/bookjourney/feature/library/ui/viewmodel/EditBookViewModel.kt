@@ -1,87 +1,206 @@
 package com.enkay.bookjourney.feature.library.ui.viewmodel
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.enkay.bookjourney.core.validation.BookValidationResult
+import com.enkay.bookjourney.core.validation.BookValidator
 import com.enkay.bookjourney.domain.model.Book
-import com.enkay.bookjourney.domain.usecase.library.GetBookUseCase
-import com.enkay.bookjourney.domain.usecase.library.UpdateBookUseCase
-import com.enkay.bookjourney.feature.library.ui.event.EditBookEvent
+import com.enkay.bookjourney.domain.usecase.library.LibraryUseCases
+import com.enkay.bookjourney.feature.library.ui.event.EditBookUiEvent
 import com.enkay.bookjourney.feature.library.ui.state.EditBookUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class EditBookViewModel @Inject constructor(
-    private val getBookUseCase: GetBookUseCase,
-    private val updateBookUseCase: UpdateBookUseCase
+
+    private val useCases: LibraryUseCases,
+
+    savedStateHandle: SavedStateHandle
+
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(EditBookUiState())
-    val uiState = _uiState.asStateFlow()
+    private val _uiState =
+        MutableStateFlow(EditBookUiState())
 
-    private val _events = MutableSharedFlow<EditBookEvent>()
-    val events = _events.asSharedFlow()
+    val uiState =
+        _uiState.asStateFlow()
 
-    private var currentBook: Book? = null
+    private val _events =
+        MutableSharedFlow<EditBookUiEvent>()
 
-    fun loadBook(id: Long) {
+    val events =
+        _events.asSharedFlow()
+
+    private var originalBook: Book? = null
+
+    init {
+
+        val bookId =
+
+            checkNotNull(
+
+                savedStateHandle.get<Long>("bookId")
+
+            )
 
         viewModelScope.launch {
 
-            val book = getBookUseCase(id)
+            useCases
 
-            book?.let {
+                .getBook(bookId)
 
-                currentBook = it
+                .collectLatest { book ->
 
-                _uiState.value = _uiState.value.copy(
-                    title = it.title,
-                    author = it.author,
-                    totalPages = it.totalPages.toString(),
-                    currentPage = it.currentPage.toString()
-                )
-            }
+                    if (book == null) {
+
+                        _uiState.value =
+                            _uiState.value.copy(
+
+                                isLoading = false,
+
+                                error = "Book not found"
+
+                            )
+
+                        return@collectLatest
+
+                    }
+
+                    originalBook = book
+
+                    _uiState.value =
+                        EditBookUiState(
+
+                            bookId = book.id,
+
+                            title = book.title,
+
+                            author = book.author,
+
+                            totalPages = book.totalPages.toString(),
+
+                            isLoading = false
+
+                        )
+
+                }
+
         }
+
     }
 
-    fun onTitleChange(value: String) {
-        _uiState.value = _uiState.value.copy(title = value)
+    fun onTitleChanged(value: String) {
+
+        _uiState.value =
+            _uiState.value.copy(title = value)
+
     }
 
-    fun onAuthorChange(value: String) {
-        _uiState.value = _uiState.value.copy(author = value)
+    fun onAuthorChanged(value: String) {
+
+        _uiState.value =
+            _uiState.value.copy(author = value)
+
     }
 
-    fun onTotalPagesChange(value: String) {
-        _uiState.value = _uiState.value.copy(totalPages = value)
-    }
+    fun onTotalPagesChanged(value: String) {
 
-    fun onCurrentPageChange(value: String) {
-        _uiState.value = _uiState.value.copy(currentPage = value)
+        _uiState.value =
+            _uiState.value.copy(totalPages = value)
+
     }
 
     fun updateBook() {
 
-        viewModelScope.launch {
+        val state = _uiState.value
 
-            val book = currentBook ?: return@launch
+        when (
 
-            val updated = book.copy(
-                title = uiState.value.title,
-                author = uiState.value.author,
-                totalPages = uiState.value.totalPages.toIntOrNull() ?: 0,
-                currentPage = uiState.value.currentPage.toIntOrNull() ?: 0,
-                updatedAt = System.currentTimeMillis()
+            val result = BookValidator.validate(
+
+                title = state.title,
+
+                author = state.author,
+
+                totalPages = state.totalPages
+
             )
 
-            updateBookUseCase(updated)
+        ) {
 
-            _events.emit(EditBookEvent.Success)
+            is BookValidationResult.Error -> {
+
+                _uiState.value =
+                    state.copy(
+
+                        error = result.message
+
+                    )
+
+            }
+
+            BookValidationResult.Success -> {
+
+                viewModelScope.launch {
+
+                    val oldBook =
+                        originalBook ?: return@launch
+
+                    useCases.updateBook(
+
+                        oldBook.copy(
+
+                            title = state.title,
+
+                            author = state.author,
+
+                            totalPages =
+                                state.totalPages.toInt()
+
+                        )
+
+                    )
+
+                    _events.emit(
+
+                        EditBookUiEvent.BookUpdated
+
+                    )
+
+                }
+
+            }
+
         }
+
     }
+
+    fun deleteBook() {
+
+        viewModelScope.launch {
+
+            originalBook?.let {
+
+                useCases.deleteBook(it)
+
+            }
+
+            _events.emit(
+
+                EditBookUiEvent.BookDeleted
+
+            )
+
+        }
+
+    }
+
 }

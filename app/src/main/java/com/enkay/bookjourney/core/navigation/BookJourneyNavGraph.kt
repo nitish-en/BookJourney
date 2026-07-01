@@ -12,6 +12,8 @@ import com.enkay.bookjourney.feature.library.ui.screen.*
 import com.enkay.bookjourney.feature.library.ui.viewmodel.BookDetailsViewModel
 import com.enkay.bookjourney.feature.settings.ui.screen.SettingsScreen
 import com.enkay.bookjourney.feature.splash.ui.SplashScreen
+import com.enkay.bookjourney.feature.library.ui.viewmodel.ReadBookViewModel
+import com.enkay.bookjourney.feature.library.ui.event.ReadBookUiEvent
 
 @Composable
 fun BookJourneyNavGraph() {
@@ -110,7 +112,6 @@ fun BookJourneyNavGraph() {
             )
         }
 
-        // ✅ FIXED BOOK DETAILS (CLEAN ARCHITECTURE)
         composable(
             route = Routes.BOOK_DETAILS,
             arguments = listOf(
@@ -121,20 +122,36 @@ fun BookJourneyNavGraph() {
         ) { backStackEntry ->
 
             val bookId =
-                backStackEntry.arguments?.getLong("bookId") ?: return@composable
+                backStackEntry.arguments?.getLong("bookId")
+                    ?: return@composable
 
-            val viewModel: BookDetailsViewModel = hiltViewModel()
+            val viewModel: BookDetailsViewModel =
+                hiltViewModel()
 
-            LaunchedEffect(bookId) {
-                viewModel.loadBook(bookId)
-            }
 
             BookDetailsScreen(
-                uiState = viewModel.uiState.collectAsState().value,
+
+                uiState =
+                    viewModel.uiState.collectAsState().value,
+
                 onEditClick = { id ->
-                    navController.navigate(Routes.editBook(id))
+
+                    navController.navigate(
+                        Routes.editBook(id)
+                    )
+
+                },
+
+                onReadClick = { id ->
+
+                    navController.navigate(
+                        Routes.readBook(id)
+                    )
+
                 }
+
             )
+
         }
 
         composable(
@@ -144,20 +161,95 @@ fun BookJourneyNavGraph() {
                     type = NavType.LongType
                 }
             )
-        ) { backStackEntry ->
-
-            val bookId =
-                backStackEntry.arguments?.getLong("bookId") ?: return@composable
+        ) {
 
             EditBookScreen(
-                bookId = bookId,
+
                 onBookUpdated = {
+
                     navController.popBackStack()
+
                 },
+
+                onBookDeleted = {
+
+                    navController.popBackStack(
+                        Routes.LIBRARY,
+                        false
+                    )
+
+                },
+
                 onBack = {
+
                     navController.popBackStack()
+
                 }
+
             )
+        }
+
+        composable(
+
+            route = Routes.READ_BOOK,
+
+            arguments = listOf(
+
+                navArgument("bookId") {
+
+                    type = NavType.LongType
+
+                }
+
+            )
+
+        ) {
+
+            val viewModel: ReadBookViewModel =
+                hiltViewModel()
+
+            val uiState by
+            viewModel.uiState.collectAsState()
+
+            LaunchedEffect(Unit) {
+
+                viewModel.events.collect { event ->
+
+                    when (event) {
+
+                        ReadBookUiEvent.Success -> {
+
+                            navController.popBackStack()
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+            ReadBookScreen(
+
+                uiState = uiState,
+
+                onPagesChanged =
+                    viewModel::onPagesChanged,
+
+                onDirectionChanged =
+                    viewModel::onDirectionChanged,
+
+                onSave =
+                    viewModel::saveReading,
+
+                onBack = {
+
+                    navController.popBackStack()
+
+                }
+
+            )
+
         }
     }
 }

@@ -15,6 +15,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.enkay.bookjourney.feature.library.ui.state.BookDetailsUiState
 import com.enkay.bookjourney.domain.model.ReadingStatus
+import com.enkay.bookjourney.feature.library.ui.component.ReadingHistoryItem
+import com.enkay.bookjourney.feature.library.ui.component.StatisticRow
 import kotlin.math.roundToInt
 
 @Composable
@@ -22,11 +24,23 @@ fun BookDetailsScreen(
 
     uiState: BookDetailsUiState,
 
-    onEditClick: (Long) -> Unit
+    onEditClick: (Long) -> Unit,
 
-) {
+    onReadClick: (Long) -> Unit
 
-    val book = uiState.book ?: return
+){
+
+    val book = uiState.book
+
+    if (book == null) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator()
+        }
+        return
+    }
 
     val progress =
         if (book.totalPages == 0) 0f
@@ -127,17 +141,144 @@ fun BookDetailsScreen(
                 )
             }
 
-            Button(
-                onClick = {
-                    onEditClick(book.id)
-                },
-                modifier = Modifier.fillMaxWidth()
+            Row(
+
+                modifier = Modifier.fillMaxWidth(),
+
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+
             ) {
-                Text("Edit Book")
+
+                Button(
+
+                    onClick = {
+
+                        onReadClick(book.id)
+
+                    },
+
+                    modifier = Modifier.weight(1f)
+
+                ) {
+
+                    Text("Read Book")
+
+                }
+
+                OutlinedButton(
+
+                    onClick = {
+
+                        onEditClick(book.id)
+
+                    },
+
+                    modifier = Modifier.weight(1f)
+
+                ) {
+
+                    Text("Edit Book")
+
+                }
+
             }
         }
 
         Divider()
+
+        HorizontalDivider()
+
+        Text(
+            text = "Reading Statistics",
+            style = MaterialTheme.typography.titleLarge
+        )
+
+        val sessions = uiState.readingHistory.size
+
+        val pagesRead =
+            uiState.readingHistory.sumOf { it.pagesRead }
+
+        val average =
+            if (sessions == 0) 0
+            else pagesRead / sessions
+
+        ElevatedCard(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+
+            Column(
+                modifier = Modifier.padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+
+                StatisticRow(
+                    "Reading Sessions",
+                    sessions.toString()
+                )
+
+                StatisticRow(
+                    "Pages Read",
+                    pagesRead.toString()
+                )
+
+                StatisticRow(
+                    "Average / Session",
+                    average.toString()
+                )
+            }
+        }
+
+        Text(
+
+            text = "Reading History",
+
+            style = MaterialTheme.typography.titleLarge
+
+        )
+
+        Spacer(
+
+            modifier = Modifier.height(8.dp)
+
+        )
+
+        if (uiState.readingHistory.isEmpty()) {
+
+            Text(
+
+                "No reading sessions yet.",
+
+                color =
+                    MaterialTheme.colorScheme.onSurfaceVariant
+
+            )
+
+        } else {
+
+            Column(
+
+                verticalArrangement =
+                    Arrangement.spacedBy(12.dp)
+
+            ) {
+
+                uiState.readingHistory
+
+                    .sortedByDescending {
+
+                        it.createdAt
+
+                    }
+
+                    .forEach { session ->
+
+                        ReadingHistoryItem(session)
+
+                    }
+
+            }
+
+        }
 
         Text(
             text = "Keep going! Consistency is the key to finishing books.",

@@ -44,12 +44,16 @@ class BookRepositoryImpl @Inject constructor(
 
     }
 
-    override suspend fun getBookById(
+    override fun observeBook(
         id: Long
-    ): Book? {
+    ): Flow<Book?> {
 
-        return dao.getBookById(id)
-            ?.let(BookMapper::toDomain)
+        return dao.observeBook(id)
+            .map { entity ->
+
+                entity?.let(BookMapper::toDomain)
+
+            }
 
     }
 

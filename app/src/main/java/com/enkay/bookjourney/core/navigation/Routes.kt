@@ -25,4 +25,12 @@ object Routes {
 
     fun editBook(bookId: Long): String =
         "edit_book/$bookId"
+
+    // NEW
+
+    const val READ_BOOK = "read_book/{bookId}"
+
+    fun readBook(bookId: Long): String =
+        "read_book/$bookId"
+
 }

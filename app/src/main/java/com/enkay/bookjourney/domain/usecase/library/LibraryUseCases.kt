@@ -10,8 +10,14 @@ data class LibraryUseCases(
 
     val getBook: GetBookUseCase,
 
-    val getBooks: GetBooksUseCase
+    val getBooks: GetBooksUseCase,
 
+    val addReadingSession: AddReadingSessionUseCase,
 
+    val getReadingSessions: GetReadingSessionsUseCase,
+
+    val recordReadingSession: RecordReadingSessionUseCase,
+
+    val getReadingHistory: GetReadingHistoryUseCase,
 
 )

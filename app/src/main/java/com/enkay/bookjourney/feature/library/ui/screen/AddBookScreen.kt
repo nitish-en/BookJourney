@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.enkay.bookjourney.core.design.component.BookJourneyTextField
+import com.enkay.bookjourney.feature.library.ui.component.BookForm
 import com.enkay.bookjourney.feature.library.ui.event.AddBookUiEvent
 import com.enkay.bookjourney.feature.library.ui.viewmodel.AddBookViewModel
 
@@ -119,48 +120,19 @@ fun AddBookScreen(
 
             )
 
-            BookJourneyTextField(
+            BookForm(
 
-                value = uiState.title,
+                title = uiState.title,
 
-                label = "Title",
+                author = uiState.author,
 
-                onValueChange =
-                    viewModel::onTitleChanged,
+                totalPages = uiState.totalPages,
 
-                modifier =
-                    Modifier.fillMaxWidth()
+                onTitleChanged = viewModel::onTitleChanged,
 
-            )
+                onAuthorChanged = viewModel::onAuthorChanged,
 
-            BookJourneyTextField(
-
-                value = uiState.author,
-
-                label = "Author",
-
-                onValueChange =
-                    viewModel::onAuthorChanged,
-
-                modifier =
-                    Modifier.fillMaxWidth()
-
-            )
-
-            BookJourneyTextField(
-
-                value = uiState.totalPages,
-
-                label = "Total Pages",
-
-                keyboardType =
-                    KeyboardType.Number,
-
-                onValueChange =
-                    viewModel::onTotalPagesChanged,
-
-                modifier =
-                    Modifier.fillMaxWidth()
+                onTotalPagesChanged = viewModel::onTotalPagesChanged
 
             )
 
