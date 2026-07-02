@@ -13,4 +13,8 @@ interface ReadingSessionRepository {
         bookId: Long
     ): Flow<List<ReadingSession>>
 
+    suspend fun getTotalReadingSessions(): Int
+
+    suspend fun getTotalPagesRead(): Int
+
 }

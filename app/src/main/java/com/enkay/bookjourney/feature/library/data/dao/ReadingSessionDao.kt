@@ -29,4 +29,10 @@ interface ReadingSessionDao {
 
     ): Flow<List<ReadingSessionEntity>>
 
+    @Query("SELECT COUNT(*) FROM reading_sessions")
+    suspend fun getTotalReadingSessions(): Int
+
+    @Query("SELECT IFNULL(SUM(pagesRead), 0) FROM reading_sessions")
+    suspend fun getTotalPagesRead(): Int
+
 }

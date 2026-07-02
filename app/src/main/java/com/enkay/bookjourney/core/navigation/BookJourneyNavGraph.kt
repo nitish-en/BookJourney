@@ -14,6 +14,8 @@ import com.enkay.bookjourney.feature.settings.ui.screen.SettingsScreen
 import com.enkay.bookjourney.feature.splash.ui.SplashScreen
 import com.enkay.bookjourney.feature.library.ui.viewmodel.ReadBookViewModel
 import com.enkay.bookjourney.feature.library.ui.event.ReadBookUiEvent
+import com.enkay.bookjourney.feature.statistics.ui.screen.StatisticsScreen
+
 
 @Composable
 fun BookJourneyNavGraph() {
@@ -73,7 +75,15 @@ fun BookJourneyNavGraph() {
                 },
                 onContinueReadingClick = {},
                 onJournalClick = {},
-                onStatisticsClick = {},
+
+                onStatisticsClick = {
+
+                    navController.navigate(
+                        Routes.STATISTICS
+                    )
+
+                },
+
                 onSettingsClick = {
                     navController.navigate(Routes.SETTINGS)
                 }
@@ -241,6 +251,20 @@ fun BookJourneyNavGraph() {
 
                 onSave =
                     viewModel::saveReading,
+
+                onBack = {
+
+                    navController.popBackStack()
+
+                }
+
+            )
+
+        }
+
+        composable(Routes.STATISTICS) {
+
+            StatisticsScreen(
 
                 onBack = {
 

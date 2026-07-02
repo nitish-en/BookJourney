@@ -46,4 +46,10 @@ class ReadingSessionRepositoryImpl @Inject constructor(
 
     }
 
+    override suspend fun getTotalReadingSessions(): Int =
+        dao.getTotalReadingSessions()
+
+    override suspend fun getTotalPagesRead(): Int =
+        dao.getTotalPagesRead()
+
 }

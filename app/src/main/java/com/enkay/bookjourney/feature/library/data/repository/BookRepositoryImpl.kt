@@ -71,4 +71,19 @@ class BookRepositoryImpl @Inject constructor(
 
     }
 
+    override suspend fun getTotalBooks(): Int =
+        dao.getTotalBooks()
+
+    override suspend fun getToReadBooks(): Int =
+        dao.getToReadBooks()
+
+    override suspend fun getReadingBooks(): Int =
+        dao.getReadingBooks()
+
+    override suspend fun getCompletedBooks(): Int =
+        dao.getCompletedBooks()
+
+    override suspend fun getDroppedBooks(): Int =
+        dao.getDroppedBooks()
+
 }

@@ -5,6 +5,7 @@ import com.enkay.bookjourney.domain.usecase.library.AddReadingSessionUseCase
 import com.enkay.bookjourney.domain.usecase.library.DeleteBookUseCase
 import com.enkay.bookjourney.domain.usecase.library.GetBookUseCase
 import com.enkay.bookjourney.domain.usecase.library.GetBooksUseCase
+import com.enkay.bookjourney.domain.usecase.library.GetLibraryStatisticsUseCase
 import com.enkay.bookjourney.domain.usecase.library.GetReadingHistoryUseCase
 import com.enkay.bookjourney.domain.usecase.library.GetReadingSessionsUseCase
 import com.enkay.bookjourney.domain.usecase.library.LibraryUseCases
@@ -38,7 +39,9 @@ object LibraryModule {
 
         recordReadingSessionUseCase: RecordReadingSessionUseCase,
 
-        getReadingHistoryUseCase: GetReadingHistoryUseCase
+        getReadingHistoryUseCase: GetReadingHistoryUseCase,
+
+        getLibraryStatisticsUseCase: GetLibraryStatisticsUseCase
 
     ): LibraryUseCases {
 
@@ -60,7 +63,9 @@ object LibraryModule {
 
             recordReadingSession = recordReadingSessionUseCase,
 
-            getReadingHistory = getReadingHistoryUseCase
+            getReadingHistory = getReadingHistoryUseCase,
+
+            getLibraryStatistics = getLibraryStatisticsUseCase
 
         )
 

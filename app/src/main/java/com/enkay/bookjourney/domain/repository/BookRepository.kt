@@ -23,4 +23,14 @@ interface BookRepository {
 
     fun getAllBooks(): Flow<List<Book>>
 
+    suspend fun getTotalBooks(): Int
+
+    suspend fun getToReadBooks(): Int
+
+    suspend fun getReadingBooks(): Int
+
+    suspend fun getCompletedBooks(): Int
+
+    suspend fun getDroppedBooks(): Int
+
 }

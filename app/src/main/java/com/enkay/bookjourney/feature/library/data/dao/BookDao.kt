@@ -34,4 +34,19 @@ interface BookDao {
         id: Long
     ): Flow<BookEntity?>
 
+    @Query("SELECT COUNT(*) FROM books")
+    suspend fun getTotalBooks(): Int
+
+    @Query("SELECT COUNT(*) FROM books WHERE status = 'TO_READ'")
+    suspend fun getToReadBooks(): Int
+
+    @Query("SELECT COUNT(*) FROM books WHERE status = 'READING'")
+    suspend fun getReadingBooks(): Int
+
+    @Query("SELECT COUNT(*) FROM books WHERE status = 'COMPLETED'")
+    suspend fun getCompletedBooks(): Int
+
+    @Query("SELECT COUNT(*) FROM books WHERE status = 'DROPPED'")
+    suspend fun getDroppedBooks(): Int
+
 }
