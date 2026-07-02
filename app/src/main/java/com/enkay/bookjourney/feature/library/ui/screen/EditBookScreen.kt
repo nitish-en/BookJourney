@@ -235,14 +235,21 @@ fun EditBookScreen(
 
                     totalPages = uiState.totalPages,
 
-                    onTitleChanged =
-                        viewModel::onTitleChanged,
+                    adjustCurrentPage = uiState.adjustCurrentPage,
 
-                    onAuthorChanged =
-                        viewModel::onAuthorChanged,
+                    currentPage = uiState.currentPage,
 
-                    onTotalPagesChanged =
-                        viewModel::onTotalPagesChanged
+                    onTitleChanged = viewModel::onTitleChanged,
+
+                    onAuthorChanged = viewModel::onAuthorChanged,
+
+                    onTotalPagesChanged = viewModel::onTotalPagesChanged,
+
+                    onAdjustCurrentPageChanged =
+                        viewModel::onAdjustCurrentPageChanged,
+
+                    onCurrentPageChanged =
+                        viewModel::onCurrentPageChanged
 
                 )
 

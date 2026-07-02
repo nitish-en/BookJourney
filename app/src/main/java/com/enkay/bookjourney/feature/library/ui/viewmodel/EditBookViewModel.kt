@@ -87,6 +87,8 @@ class EditBookViewModel @Inject constructor(
 
                             totalPages = book.totalPages.toString(),
 
+                            currentPage = book.currentPage.toString(),
+
                             isLoading = false
 
                         )
@@ -149,6 +151,31 @@ class EditBookViewModel @Inject constructor(
 
             BookValidationResult.Success -> {
 
+                if (state.adjustCurrentPage) {
+
+                    val currentPage =
+                        state.currentPage.toIntOrNull()
+
+                    val totalPages =
+                        state.totalPages.toInt()
+
+                    if (
+                        currentPage == null ||
+                        currentPage < 0 ||
+                        currentPage > totalPages
+                    ) {
+
+                        _uiState.value =
+                            state.copy(
+                                error = "Current page must be between 0 and total pages."
+                            )
+
+                        return
+
+                    }
+
+                }
+
                 viewModelScope.launch {
 
                     val oldBook =
@@ -162,8 +189,17 @@ class EditBookViewModel @Inject constructor(
 
                             author = state.author,
 
-                            totalPages =
-                                state.totalPages.toInt()
+                            totalPages = state.totalPages.toInt(),
+
+                            currentPage =
+
+                                if (state.adjustCurrentPage)
+
+                                    state.currentPage.toInt()
+
+                                else
+
+                                    oldBook.currentPage
 
                         )
 
@@ -200,6 +236,24 @@ class EditBookViewModel @Inject constructor(
             )
 
         }
+
+    }
+
+    fun onAdjustCurrentPageChanged(enabled: Boolean) {
+
+        _uiState.value =
+            _uiState.value.copy(
+                adjustCurrentPage = enabled
+            )
+
+    }
+
+    fun onCurrentPageChanged(value: String) {
+
+        _uiState.value =
+            _uiState.value.copy(
+                currentPage = value
+            )
 
     }
 

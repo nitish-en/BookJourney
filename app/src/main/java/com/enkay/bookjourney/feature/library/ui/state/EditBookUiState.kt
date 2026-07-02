@@ -14,6 +14,10 @@ data class EditBookUiState(
 
     val isLoading: Boolean = true,
 
-    val isSaving: Boolean = false
+    val isSaving: Boolean = false,
+
+    val adjustCurrentPage: Boolean = false,
+
+    val currentPage: String = ""
 
 )
