@@ -18,6 +18,9 @@ import com.enkay.bookjourney.domain.model.ReadingStatus
 import com.enkay.bookjourney.feature.library.ui.component.ReadingHistoryItem
 import com.enkay.bookjourney.feature.library.ui.component.StatisticRow
 import kotlin.math.roundToInt
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+
 
 @Composable
 fun BookDetailsScreen(
@@ -57,6 +60,7 @@ fun BookDetailsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -184,9 +188,8 @@ fun BookDetailsScreen(
             }
         }
 
-        Divider()
-
         HorizontalDivider()
+
 
         Text(
             text = "Reading Statistics",
@@ -227,6 +230,8 @@ fun BookDetailsScreen(
                 )
             }
         }
+
+        HorizontalDivider()
 
         Text(
 

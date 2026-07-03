@@ -95,16 +95,14 @@ fun EditBookScreen(
 
             title = {
 
-                Text("Delete Book")
+                Text("Mark as Dropped")
 
             },
 
             text = {
 
                 Text(
-
-                    "Are you sure you want to delete this book? This action cannot be undone."
-
+                    "This book will be removed from your library and marked as Dropped. Your reading history will be preserved."
                 )
 
             },
@@ -123,7 +121,7 @@ fun EditBookScreen(
 
                 ) {
 
-                    Text("Delete")
+                    Text("Mark as Dropped")
 
                 }
 
@@ -289,7 +287,7 @@ fun EditBookScreen(
 
                     Text(
 
-                        "Delete Book",
+                        "Mark as Dropped",
 
                         color =
                             MaterialTheme.colorScheme.error

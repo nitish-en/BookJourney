@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.Icon
+import androidx.compose.foundation.clickable
 
 @Composable
 fun StatisticCard(
@@ -23,13 +24,32 @@ fun StatisticCard(
 
     icon: ImageVector,
 
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+
+    onClick: (() -> Unit)? = null
 
 ) {
 
     ElevatedCard(
 
-        modifier = modifier,
+        modifier =
+            modifier.then(
+
+                if (onClick != null) {
+
+                    Modifier.clickable {
+
+                        onClick()
+
+                    }
+
+                } else {
+
+                    Modifier
+
+                }
+
+            ),
 
         elevation = CardDefaults.cardElevation(3.dp)
 

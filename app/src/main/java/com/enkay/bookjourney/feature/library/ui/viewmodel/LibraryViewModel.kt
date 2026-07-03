@@ -2,6 +2,7 @@ package com.enkay.bookjourney.feature.library.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.enkay.bookjourney.domain.model.ReadingStatus
 import com.enkay.bookjourney.domain.usecase.library.LibraryUseCases
 import com.enkay.bookjourney.feature.library.ui.event.LibraryUiEvent
 import com.enkay.bookjourney.feature.library.ui.state.LibraryUiState
@@ -48,10 +49,18 @@ class LibraryViewModel @Inject constructor(
 
                 .collectLatest { books ->
 
+                    val visibleBooks =
+
+                        books.filter {
+
+                            it.status != ReadingStatus.DROPPED
+
+                        }
+
                     _uiState.value =
                         _uiState.value.copy(
 
-                            books = books,
+                            books = visibleBooks,
 
                             isLoading = false,
 

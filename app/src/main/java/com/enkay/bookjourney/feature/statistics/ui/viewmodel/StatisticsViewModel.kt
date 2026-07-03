@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlinx.coroutines.flow.collectLatest
 
 @HiltViewModel
 class StatisticsViewModel @Inject constructor(
@@ -25,38 +26,44 @@ class StatisticsViewModel @Inject constructor(
 
     init {
 
-        loadStatistics()
+        observeStatistics()
 
     }
 
-    fun loadStatistics() {
+    private fun observeStatistics() {
 
         viewModelScope.launch {
 
-            try {
+            useCases.getBooks()
 
-                _uiState.value =
-                    StatisticsUiState(
+                .collectLatest {
 
-                        isLoading = false,
+                    try {
 
-                        statistics =
-                            useCases.getLibraryStatistics()
+                        _uiState.value =
+                            StatisticsUiState(
 
-                    )
+                                isLoading = false,
 
-            } catch (e: Exception) {
+                                statistics =
+                                    useCases.getLibraryStatistics()
 
-                _uiState.value =
-                    StatisticsUiState(
+                            )
 
-                        isLoading = false,
+                    } catch (e: Exception) {
 
-                        error = e.message
+                        _uiState.value =
+                            StatisticsUiState(
 
-                    )
+                                isLoading = false,
 
-            }
+                                error = e.message
+
+                            )
+
+                    }
+
+                }
 
         }
 

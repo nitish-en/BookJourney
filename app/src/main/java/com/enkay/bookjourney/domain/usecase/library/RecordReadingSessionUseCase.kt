@@ -4,6 +4,7 @@ import com.enkay.bookjourney.domain.model.Book
 import com.enkay.bookjourney.domain.model.ReadingDirection
 import com.enkay.bookjourney.domain.model.ReadingSession
 import javax.inject.Inject
+import com.enkay.bookjourney.domain.model.ReadingStatus
 
 class RecordReadingSessionUseCase @Inject constructor(
 
@@ -23,25 +24,49 @@ class RecordReadingSessionUseCase @Inject constructor(
 
         addReadingSession(session)
 
-        if (
+        val newPage =
 
-            session.direction == ReadingDirection.FORWARD
+            if (session.direction == ReadingDirection.FORWARD) {
 
-        ) {
+                session.endPage.coerceAtMost(book.totalPages)
 
-            updateBook(
+            } else {
 
-                book.copy(
+                session.endPage.coerceAtLeast(0)
 
-                    currentPage = session.endPage,
+            }
 
-                    updatedAt = System.currentTimeMillis()
+        val newStatus =
 
-                )
+            when {
+
+                newPage <= 0 ->
+
+                    ReadingStatus.TO_READ
+
+                newPage >= book.totalPages ->
+
+                    ReadingStatus.COMPLETED
+
+                else ->
+
+                    ReadingStatus.READING
+
+            }
+
+        updateBook(
+
+            book.copy(
+
+                currentPage = newPage,
+
+                status = newStatus,
+
+                updatedAt = System.currentTimeMillis()
 
             )
 
-        }
+        )
 
     }
 

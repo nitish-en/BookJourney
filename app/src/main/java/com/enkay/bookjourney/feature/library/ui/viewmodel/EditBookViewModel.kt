@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.enkay.bookjourney.core.validation.BookValidationResult
 import com.enkay.bookjourney.core.validation.BookValidator
 import com.enkay.bookjourney.domain.model.Book
+import com.enkay.bookjourney.domain.model.ReadingStatus
 import com.enkay.bookjourney.domain.usecase.library.LibraryUseCases
 import com.enkay.bookjourney.feature.library.ui.event.EditBookUiEvent
 import com.enkay.bookjourney.feature.library.ui.state.EditBookUiState
@@ -176,10 +177,41 @@ class EditBookViewModel @Inject constructor(
 
                 }
 
+                _uiState.value = state.copy(error = null)
+
                 viewModelScope.launch {
 
                     val oldBook =
                         originalBook ?: return@launch
+
+                    val totalPages = state.totalPages.toInt()
+
+                    val currentPage =
+                        if (state.adjustCurrentPage) {
+
+                            state.currentPage.toIntOrNull()
+                                ?.coerceIn(0, totalPages)
+                                ?: oldBook.currentPage
+
+                        } else {
+
+                            oldBook.currentPage
+
+                        }
+
+                    val status =
+                        when {
+
+                            currentPage <= 0 ->
+                                ReadingStatus.TO_READ
+
+                            currentPage >= totalPages ->
+                                ReadingStatus.COMPLETED
+
+                            else ->
+                                ReadingStatus.READING
+
+                        }
 
                     useCases.updateBook(
 
@@ -189,17 +221,11 @@ class EditBookViewModel @Inject constructor(
 
                             author = state.author,
 
-                            totalPages = state.totalPages.toInt(),
+                            totalPages = totalPages,
 
-                            currentPage =
+                            currentPage = currentPage,
 
-                                if (state.adjustCurrentPage)
-
-                                    state.currentPage.toInt()
-
-                                else
-
-                                    oldBook.currentPage
+                            status = status
 
                         )
 
@@ -223,9 +249,19 @@ class EditBookViewModel @Inject constructor(
 
         viewModelScope.launch {
 
-            originalBook?.let {
+            originalBook?.let { book ->
 
-                useCases.deleteBook(it)
+                useCases.updateBook(
+
+                    book.copy(
+
+                        status = ReadingStatus.DROPPED,
+
+                        updatedAt = System.currentTimeMillis()
+
+                    )
+
+                )
 
             }
 

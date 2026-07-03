@@ -35,4 +35,6 @@ object Routes {
 
     const val STATISTICS = "statistics"
 
+    const val DROPPED_BOOKS = "dropped_books"
+
 }

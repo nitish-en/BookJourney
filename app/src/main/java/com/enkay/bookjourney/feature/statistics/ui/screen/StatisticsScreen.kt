@@ -5,8 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import com.enkay.bookjourney.feature.statistics.ui.model.StatisticsCategory
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.rounded.AutoStories
@@ -28,16 +27,24 @@ import com.enkay.bookjourney.feature.statistics.ui.component.StatisticCard
 import com.enkay.bookjourney.feature.statistics.ui.viewmodel.StatisticsViewModel
 
 data class StatisticItem(
+
+    val category: StatisticsCategory,
+
     val title: String,
+
     val value: String,
+
     val icon: ImageVector
+
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StatisticsScreen(
 
-    onBack: () -> Unit
+    onBack: () -> Unit,
+
+    onStatisticClick: (StatisticsCategory) -> Unit
 
 ) {
 
@@ -96,50 +103,58 @@ fun StatisticsScreen(
             val cards = listOf(
 
                 StatisticItem(
-                    "Total Books",
-                    stats.totalBooks.toString(),
-                    Icons.Rounded.Book
+                    category = StatisticsCategory.TOTAL_BOOKS,
+                    title = "Total Books",
+                    value = stats.totalBooks.toString(),
+                    icon = Icons.Rounded.Book
                 ),
 
                 StatisticItem(
-                    "Reading",
-                    stats.readingBooks.toString(),
-                    Icons.Rounded.MenuBook
+                    category = StatisticsCategory.READING,
+                    title = "Reading",
+                    value = stats.readingBooks.toString(),
+                    icon = Icons.Rounded.MenuBook
                 ),
 
                 StatisticItem(
-                    "Completed",
-                    stats.completedBooks.toString(),
-                    Icons.Rounded.CheckCircle
+                    category = StatisticsCategory.COMPLETED,
+                    title = "Completed",
+                    value = stats.completedBooks.toString(),
+                    icon = Icons.Rounded.CheckCircle
                 ),
 
                 StatisticItem(
-                    "To Read",
-                    stats.toReadBooks.toString(),
-                    Icons.Rounded.Schedule
+                    category = StatisticsCategory.TO_READ,
+                    title = "To Read",
+                    value = stats.toReadBooks.toString(),
+                    icon = Icons.Rounded.Schedule
                 ),
 
                 StatisticItem(
-                    "Dropped",
-                    stats.droppedBooks.toString(),
-                    Icons.Rounded.Close
+                    category = StatisticsCategory.DROPPED,
+                    title = "Dropped",
+                    value = stats.droppedBooks.toString(),
+                    icon = Icons.Rounded.Close
                 ),
 
                 StatisticItem(
-                    "Pages Read",
-                    stats.totalPagesRead.toString(),
+                    category = StatisticsCategory.PAGES_READ,
+                    title = "Pages Read",
+                    value = stats.totalPagesRead.toString(),
                     Icons.Rounded.Description
                 ),
 
                 StatisticItem(
-                    "Sessions",
-                    stats.totalReadingSessions.toString(),
+                    category = StatisticsCategory.SESSIONS,
+                    title = "Sessions",
+                    value = stats.totalReadingSessions.toString(),
                     Icons.Rounded.Timelapse
                 ),
 
                 StatisticItem(
-                    "Avg Pages",
-                    "%.1f".format(stats.averagePagesPerSession),
+                    category = StatisticsCategory.AVERAGE_PAGES,
+                    title = "Avg Pages",
+                    value = "%.1f".format(stats.averagePagesPerSession),
                     Icons.Rounded.AutoStories
                 )
 
@@ -197,7 +212,13 @@ fun StatisticsScreen(
 
                                 value = it.value,
 
-                                icon = it.icon
+                                icon = it.icon,
+
+                                onClick = {
+
+                                    onStatisticClick(it.category)
+
+                                }
 
                             )
 

@@ -15,6 +15,8 @@ import com.enkay.bookjourney.feature.splash.ui.SplashScreen
 import com.enkay.bookjourney.feature.library.ui.viewmodel.ReadBookViewModel
 import com.enkay.bookjourney.feature.library.ui.event.ReadBookUiEvent
 import com.enkay.bookjourney.feature.statistics.ui.screen.StatisticsScreen
+import com.enkay.bookjourney.feature.statistics.ui.model.StatisticsCategory
+
 
 
 @Composable
@@ -265,6 +267,50 @@ fun BookJourneyNavGraph() {
         composable(Routes.STATISTICS) {
 
             StatisticsScreen(
+
+                onBack = {
+
+                    navController.popBackStack()
+
+                },
+
+                onStatisticClick = { category ->
+
+                    when (category) {
+
+                        StatisticsCategory.DROPPED -> {
+
+                            navController.navigate(
+                                Routes.DROPPED_BOOKS
+                            )
+
+                        }
+
+                        StatisticsCategory.READING -> {}
+
+                        StatisticsCategory.COMPLETED -> {}
+
+                        StatisticsCategory.TO_READ -> {}
+
+                        StatisticsCategory.TOTAL_BOOKS -> {}
+
+                        StatisticsCategory.PAGES_READ -> {}
+
+                        StatisticsCategory.SESSIONS -> {}
+
+                        StatisticsCategory.AVERAGE_PAGES -> {}
+
+                    }
+
+                }
+
+            )
+
+        }
+
+        composable(Routes.DROPPED_BOOKS) {
+
+            DroppedBooksScreen(
 
                 onBack = {
 
