@@ -112,12 +112,27 @@ fun BookJourneyNavGraph() {
 
         composable(Routes.LIBRARY) {
             LibraryScreen(
+
                 onNavigateToAddBook = {
+
                     navController.navigate(Routes.ADD_BOOK)
+
                 },
-                onNavigateToBook = { bookId ->
-                    navController.navigate(Routes.bookDetails(bookId))
+
+                onNavigateToImportBook = {
+
+                    navController.navigate(Routes.IMPORT_BOOK)
+
+                },
+
+                onNavigateToBook = {
+
+                    navController.navigate(
+                        Routes.bookDetails(it)
+                    )
+
                 }
+
             )
         }
 
@@ -321,6 +336,24 @@ fun BookJourneyNavGraph() {
             DroppedBooksScreen(
 
                 onBack = {
+
+                    navController.popBackStack()
+
+                }
+
+            )
+
+        }
+
+        composable(Routes.IMPORT_BOOK) {
+
+            ImportBookScreen(
+
+                onBack = {
+                    navController.popBackStack()
+                },
+
+                onEpubSelected = {
 
                     navController.popBackStack()
 

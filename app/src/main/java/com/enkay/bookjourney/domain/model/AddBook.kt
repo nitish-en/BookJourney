@@ -6,6 +6,14 @@ data class AddBook(
 
     val author: String,
 
-    val totalPages: Int
+    val totalPages: Int,
+
+    val coverImage: String? = null,
+
+    val fileType: BookFileType = BookFileType.MANUAL,
+
+    val documentUri: String? = null,
+
+    val lastReadingLocation: String? = null
 
 )

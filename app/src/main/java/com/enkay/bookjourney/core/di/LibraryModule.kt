@@ -8,6 +8,7 @@ import com.enkay.bookjourney.domain.usecase.library.GetBooksUseCase
 import com.enkay.bookjourney.domain.usecase.library.GetLibraryStatisticsUseCase
 import com.enkay.bookjourney.domain.usecase.library.GetReadingHistoryUseCase
 import com.enkay.bookjourney.domain.usecase.library.GetReadingSessionsUseCase
+import com.enkay.bookjourney.domain.usecase.library.ImportEpubUseCase
 import com.enkay.bookjourney.domain.usecase.library.LibraryUseCases
 import com.enkay.bookjourney.domain.usecase.library.RecordReadingSessionUseCase
 import com.enkay.bookjourney.domain.usecase.library.UpdateBookUseCase
@@ -41,7 +42,9 @@ object LibraryModule {
 
         getReadingHistoryUseCase: GetReadingHistoryUseCase,
 
-        getLibraryStatisticsUseCase: GetLibraryStatisticsUseCase
+        getLibraryStatisticsUseCase: GetLibraryStatisticsUseCase,
+
+        importEpubUseCase: ImportEpubUseCase
 
     ): LibraryUseCases {
 
@@ -65,7 +68,9 @@ object LibraryModule {
 
             getReadingHistory = getReadingHistoryUseCase,
 
-            getLibraryStatistics = getLibraryStatisticsUseCase
+            getLibraryStatistics = getLibraryStatisticsUseCase,
+
+            importEpub = importEpubUseCase
 
         )
 

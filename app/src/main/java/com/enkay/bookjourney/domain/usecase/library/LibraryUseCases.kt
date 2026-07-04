@@ -20,6 +20,8 @@ data class LibraryUseCases(
 
     val getReadingHistory: GetReadingHistoryUseCase,
 
-    val getLibraryStatistics: GetLibraryStatisticsUseCase
+    val getLibraryStatistics: GetLibraryStatisticsUseCase,
+
+    val importEpub: ImportEpubUseCase
 
 )

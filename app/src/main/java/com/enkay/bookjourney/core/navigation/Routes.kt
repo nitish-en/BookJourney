@@ -16,6 +16,8 @@ object Routes {
 
     const val ADD_BOOK = "add_book"
 
+    const val IMPORT_BOOK = "import_book"
+
     const val BOOK_DETAILS = "book_details/{bookId}"
 
     fun bookDetails(bookId: Long): String =

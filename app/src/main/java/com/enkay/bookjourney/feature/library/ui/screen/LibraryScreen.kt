@@ -20,9 +20,12 @@ import com.enkay.bookjourney.feature.library.ui.viewmodel.LibraryViewModel
 fun LibraryScreen(
 
     onNavigateToAddBook: () -> Unit,
+
+    onNavigateToImportBook: () -> Unit,
+
     onNavigateToBook: (Long) -> Unit
 
-) {
+){
 
     val viewModel: LibraryViewModel = hiltViewModel()
 
@@ -50,9 +53,27 @@ fun LibraryScreen(
         topBar = {
 
             TopAppBar(
+
                 title = {
+
                     Text("My Library")
+
+                },
+
+                actions = {
+
+                    TextButton(
+
+                        onClick = onNavigateToImportBook
+
+                    ) {
+
+                        Text("Import EPUB")
+
+                    }
+
                 }
+
             )
         },
 

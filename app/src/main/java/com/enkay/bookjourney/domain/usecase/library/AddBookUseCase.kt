@@ -30,7 +30,13 @@ class AddBookUseCase @Inject constructor(
 
                 currentPage = 0,
 
-                coverImage = null,
+                coverImage = addBook.coverImage,
+
+                fileType = addBook.fileType,
+
+                documentUri = addBook.documentUri,
+
+                lastReadingLocation = addBook.lastReadingLocation,
 
                 status = ReadingStatus.TO_READ,
 
