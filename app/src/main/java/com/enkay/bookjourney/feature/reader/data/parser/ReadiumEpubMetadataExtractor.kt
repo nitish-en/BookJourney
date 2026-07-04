@@ -1,8 +1,8 @@
-package com.enkay.bookjourney.feature.library.data.epub
+package com.enkay.bookjourney.feature.reader.data.parser
 
 import android.content.Context
 import android.net.Uri
-import com.enkay.bookjourney.domain.model.EpubMetadata
+import com.enkay.bookjourney.feature.reader.data.parser.EpubMetadata
 import com.enkay.bookjourney.domain.repository.EpubMetadataExtractor
 import javax.inject.Inject
 
