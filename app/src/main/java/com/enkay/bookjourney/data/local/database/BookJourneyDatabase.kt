@@ -8,6 +8,10 @@ import com.enkay.bookjourney.feature.library.data.dao.BookDao
 import com.enkay.bookjourney.feature.library.data.dao.ReadingSessionDao
 import com.enkay.bookjourney.feature.library.data.entity.BookEntity
 import com.enkay.bookjourney.feature.library.data.entity.ReadingSessionEntity
+import androidx.room.TypeConverters
+import com.enkay.bookjourney.data.local.converter.BookFileTypeConverter
+
+
 
 @Database(
     entities = [
@@ -19,9 +23,10 @@ import com.enkay.bookjourney.feature.library.data.entity.ReadingSessionEntity
         ReadingSessionEntity::class
 
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
+@TypeConverters(BookFileTypeConverter::class)
 abstract class BookJourneyDatabase : RoomDatabase() {
 
     abstract fun userDao(): UserDao

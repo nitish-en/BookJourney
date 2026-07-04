@@ -75,7 +75,15 @@ fun BookJourneyNavGraph() {
                 onLibraryClick = {
                     navController.navigate(Routes.LIBRARY)
                 },
-                onContinueReadingClick = {},
+                onContinueReadingClick = { bookId ->
+
+                    navController.navigate(
+
+                        Routes.readBook(bookId)
+
+                    )
+
+                },
                 onJournalClick = {},
 
                 onStatisticsClick = {

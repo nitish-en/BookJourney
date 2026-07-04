@@ -12,6 +12,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import com.enkay.bookjourney.feature.library.data.dao.ReadingSessionDao
+import com.enkay.bookjourney.data.local.database.MIGRATION_1_2
+
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -28,6 +30,7 @@ object DatabaseModule {
             BookJourneyDatabase::class.java,
             "book_journey.db"
         )
+            .addMigrations(MIGRATION_1_2)
             .fallbackToDestructiveMigration(false)
             .build()
 

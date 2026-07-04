@@ -2,13 +2,16 @@ package com.enkay.bookjourney.feature.dashboard.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.enkay.bookjourney.domain.model.ReadingStatus
 import com.enkay.bookjourney.domain.result.authentication.GetLoggedInUserResult
 import com.enkay.bookjourney.domain.usecase.authentication.GetLoggedInUserUseCase
 import com.enkay.bookjourney.domain.usecase.authentication.GetUserByUsernameUseCase
+import com.enkay.bookjourney.domain.usecase.library.LibraryUseCases
 import com.enkay.bookjourney.feature.dashboard.ui.state.DashboardUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.util.Calendar
 import javax.inject.Inject
@@ -18,7 +21,9 @@ class DashboardViewModel @Inject constructor(
 
     private val getLoggedInUserUseCase: GetLoggedInUserUseCase,
 
-    private val getUserByUsernameUseCase: GetUserByUsernameUseCase
+    private val getUserByUsernameUseCase: GetUserByUsernameUseCase,
+
+    private val libraryUseCases: LibraryUseCases
 
 ) : ViewModel() {
 
@@ -31,6 +36,8 @@ class DashboardViewModel @Inject constructor(
     init {
 
         loadDashboard()
+
+        observeCurrentReadingBook()
 
     }
 
@@ -56,9 +63,7 @@ class DashboardViewModel @Inject constructor(
 
                         greeting = getGreeting(),
 
-                        fullName = user?.fullName ?: "",
-
-                        continueReadingText = "No active book"
+                        fullName = user?.fullName ?: ""
 
                     )
 
@@ -77,6 +82,44 @@ class DashboardViewModel @Inject constructor(
                 }
 
             }
+
+        }
+
+    }
+
+    private fun observeCurrentReadingBook() {
+
+        viewModelScope.launch {
+
+            libraryUseCases.getBooks()
+
+                .collectLatest { books ->
+
+                    val currentBook =
+
+                        books
+
+                            .filter {
+
+                                it.status == ReadingStatus.READING
+
+                            }
+
+                            .maxByOrNull {
+
+                                it.updatedAt
+
+                            }
+
+                    _uiState.value =
+
+                        _uiState.value.copy(
+
+                            currentReadingBook = currentBook
+
+                        )
+
+                }
 
         }
 

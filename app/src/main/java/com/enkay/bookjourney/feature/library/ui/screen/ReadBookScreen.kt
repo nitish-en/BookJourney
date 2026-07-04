@@ -197,7 +197,23 @@ fun ReadBookScreen(
 
                         label = {
 
-                            Text("Pages read today")
+                            Text(
+
+                                if (
+
+                                    uiState.direction == ReadingDirection.FORWARD
+
+                                ) {
+
+                                    "Pages to read"
+
+                                } else {
+
+                                    "Pages to revise"
+
+                                }
+
+                            )
 
                         },
 
@@ -214,6 +230,44 @@ fun ReadBookScreen(
                             )
 
                     )
+
+                if (uiState.error != null) {
+
+                    Text(
+
+                        text = uiState.error,
+
+                        color = MaterialTheme.colorScheme.error,
+
+                        style = MaterialTheme.typography.bodyMedium
+
+                    )
+
+                }
+
+                Text(
+
+                    text =
+
+                        if (
+
+                            uiState.direction == ReadingDirection.FORWARD
+
+                        ) {
+
+                            "Current progress: Page ${uiState.book?.currentPage ?: 0}"
+
+                        } else {
+
+                            "You can revise up to Page ${uiState.book?.currentPage ?: 0}"
+
+                        },
+
+                    style = MaterialTheme.typography.bodySmall,
+
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+
+                )
 
                     ElevatedCard(
 

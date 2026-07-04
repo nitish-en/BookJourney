@@ -73,7 +73,8 @@ class ReadBookViewModel @Inject constructor(
 
         _uiState.value =
             _uiState.value.copy(
-                pagesRead = value
+                pagesRead = value,
+                error = null
             )
 
         calculatePreview()
@@ -88,7 +89,8 @@ class ReadBookViewModel @Inject constructor(
 
         _uiState.value =
             _uiState.value.copy(
-                direction = direction
+                direction = direction,
+                error = null
             )
 
         calculatePreview()
@@ -111,28 +113,23 @@ class ReadBookViewModel @Inject constructor(
 
             if (
 
-                state.direction ==
-                ReadingDirection.FORWARD
+                state.direction == ReadingDirection.FORWARD
 
             ) {
 
                 (book.currentPage + pages)
 
-                    .coerceAtMost(
-
-                        book.totalPages
-
-                    )
+                    .coerceAtMost(book.totalPages)
 
             } else {
 
-                (book.currentPage - pages)
-
-                    .coerceAtLeast(0)
+                // Revision never changes the current progress
+                book.currentPage
 
             }
 
         _uiState.value =
+
             state.copy(
 
                 previewPage = preview
@@ -154,6 +151,77 @@ class ReadBookViewModel @Inject constructor(
                 ?: return
 
         if (pagesRead <= 0) {
+            return
+        }
+
+
+        if (
+            state.direction == ReadingDirection.REVISION &&
+            pagesRead > book.currentPage
+        ) {
+
+            _uiState.value =
+                state.copy(
+                    error = "You cannot revise more pages than you have already read."
+                )
+
+            return
+        }
+
+        val startPage =
+
+            if (
+
+                state.direction == ReadingDirection.FORWARD
+
+            ) {
+
+                book.currentPage
+
+            } else {
+
+                (book.currentPage - pagesRead)
+
+                    .coerceAtLeast(1)
+
+            }
+
+        val endPage =
+
+            if (
+
+                state.direction == ReadingDirection.FORWARD
+
+            ) {
+
+                state.previewPage
+
+            } else {
+
+                book.currentPage
+
+            }
+
+        if (pagesRead <= 0) {
+
+            return
+
+        }
+
+        if (
+
+            state.direction == ReadingDirection.REVISION &&
+            pagesRead > book.currentPage
+
+        ) {
+
+            _uiState.value =
+
+                state.copy(
+
+                    error = "You cannot revise more pages than you have already read."
+
+                )
 
             return
 
@@ -171,9 +239,9 @@ class ReadBookViewModel @Inject constructor(
 
                         bookId = book.id,
 
-                        startPage = book.currentPage,
+                        startPage = startPage,
 
-                        endPage = state.previewPage,
+                        endPage = endPage,
 
                         pagesRead = pagesRead,
 

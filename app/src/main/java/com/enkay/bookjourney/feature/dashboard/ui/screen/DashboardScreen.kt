@@ -27,6 +27,11 @@ import com.enkay.bookjourney.feature.dashboard.ui.viewmodel.DashboardViewModel
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import com.enkay.bookjourney.feature.dashboard.ui.component.ContinueReadingCard
+
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,7 +39,7 @@ fun DashboardScreen(
 
     onLibraryClick: () -> Unit,
 
-    onContinueReadingClick: () -> Unit = {},
+    onContinueReadingClick: (Long) -> Unit = {},
 
     onJournalClick: () -> Unit = {},
 
@@ -82,7 +87,10 @@ fun DashboardScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(it)
-                .padding(24.dp),
+                .padding(24.dp)
+                .verticalScroll(
+                    rememberScrollState()
+                ),
 
             verticalArrangement =
                 Arrangement.spacedBy(16.dp)
@@ -139,15 +147,55 @@ fun DashboardScreen(
 
             )
 
-            FeatureCard(
+            val continueSubtitle =
+
+                uiState.currentReadingBook?.let { book ->
+
+                    val progress =
+
+                        if (book.totalPages == 0) {
+
+                            0
+
+                        } else {
+
+                            (book.currentPage * 100) / book.totalPages
+
+                        }
+
+                    val remainingPages =
+
+                        (book.totalPages - book.currentPage)
+
+                            .coerceAtLeast(0)
+
+                    "${book.title}\nPage ${book.currentPage} of ${book.totalPages} • $progress% complete • $remainingPages pages left"
+
+                } ?: "No active book"
+
+            uiState.currentReadingBook?.let { book ->
+
+                ContinueReadingCard(
+
+                    book = book,
+
+                    onClick = {
+
+                        onContinueReadingClick(book.id)
+
+                    }
+
+                )
+
+            } ?: FeatureCard(
 
                 title = "Continue Reading",
 
-                subtitle = uiState.continueReadingText,
+                subtitle = "No active book",
 
                 icon = Icons.Rounded.Book,
 
-                onClick = onContinueReadingClick
+                onClick = {}
 
             )
 

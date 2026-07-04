@@ -24,6 +24,12 @@ object BookMapper {
 
             coverImage = book.coverImage,
 
+            fileType = book.fileType,
+
+            documentUri = book.documentUri,
+
+            lastReadingLocation = book.lastReadingLocation,
+
             status = book.status.name,
 
             createdAt = book.createdAt,
@@ -51,6 +57,12 @@ object BookMapper {
             currentPage = entity.currentPage,
 
             coverImage = entity.coverImage,
+
+            fileType = entity.fileType,
+
+            documentUri = entity.documentUri,
+
+            lastReadingLocation = entity.lastReadingLocation,
 
             status = ReadingStatus.valueOf(entity.status),
 

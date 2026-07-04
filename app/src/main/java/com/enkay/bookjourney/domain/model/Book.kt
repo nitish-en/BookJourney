@@ -14,6 +14,12 @@ data class Book(
 
     val coverImage: String? = null,
 
+    val fileType: BookFileType = BookFileType.MANUAL,
+
+    val documentUri: String? = null,
+
+    val lastReadingLocation: String? = null,
+
     val status: ReadingStatus = ReadingStatus.TO_READ,
 
     val createdAt: Long,
