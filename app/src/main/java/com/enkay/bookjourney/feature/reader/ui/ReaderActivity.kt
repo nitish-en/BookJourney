@@ -1,6 +1,8 @@
 package com.enkay.bookjourney.feature.reader.ui
 
 import android.os.Bundle
+import android.view.View
+import android.widget.ImageView
 import androidx.activity.addCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -13,16 +15,20 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.enkay.bookjourney.R
+import com.enkay.bookjourney.feature.reader.theme.ReaderTheme
 import com.enkay.bookjourney.feature.reader.viewmodel.ReaderViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import org.readium.r2.navigator.epub.EpubNavigatorFactory
 import org.readium.r2.navigator.epub.EpubNavigatorFragment
+import kotlin.math.roundToInt
 
 
 @AndroidEntryPoint
 class ReaderActivity : AppCompatActivity() {
 
+
+    private lateinit var paperTexture: ImageView
     private val viewModel by viewModels<ReaderViewModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,6 +36,9 @@ class ReaderActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_reader)
+
+        paperTexture =
+            findViewById(R.id.paperTexture)
 
         val overlay = findViewById<ComposeView>(R.id.readerOverlay)
         overlay.setContent {
@@ -58,6 +67,43 @@ class ReaderActivity : AppCompatActivity() {
                         viewModel.detachNavigator()
 
                         finish()
+
+                    }
+
+                }
+
+            }
+
+        }
+
+        lifecycleScope.launch {
+
+            repeatOnLifecycle(
+                Lifecycle.State.STARTED
+            ) {
+
+                viewModel.readerUiState.collect { state ->
+
+                    when (state.preferences.theme) {
+
+                        ReaderTheme.PAPER -> {
+
+                            paperTexture.visibility =
+                                View.VISIBLE
+
+                            paperTexture.alpha =
+                                0.25f
+
+                        }
+
+
+                        ReaderTheme.SEPIA,
+                        ReaderTheme.DARK -> {
+
+                            paperTexture.visibility =
+                                View.GONE
+
+                        }
 
                     }
 
@@ -104,19 +150,8 @@ class ReaderActivity : AppCompatActivity() {
                 val initialLocator =
                     viewModel.loadLocator(bookId)
 
-                @OptIn(org.readium.r2.shared.ExperimentalReadiumApi::class)
                 val navigatorFactory =
-                    EpubNavigatorFactory(
-                        publication,
-                        EpubNavigatorFactory.Configuration(
-                            defaults = org.readium.r2.navigator.epub.EpubDefaults(
-                                fontSize = 1.0,
-                                lineHeight = 1.7,
-                                pageMargins = 20.0,
-                                publisherStyles = false
-                            )
-                        )
-                    )
+                    EpubNavigatorFactory(publication)
 
                 val fragmentFactory =
                     navigatorFactory.createFragmentFactory(
@@ -161,7 +196,7 @@ class ReaderActivity : AppCompatActivity() {
                                 val progression = locator.locations.progression ?: 0.0
 
                                 val page = (progression * viewModel.totalPages())
-                                    .toInt()
+                                    .roundToInt()
                                     .coerceIn(1, viewModel.totalPages())
 
                                 viewModel.initializeCurrentPage(page)

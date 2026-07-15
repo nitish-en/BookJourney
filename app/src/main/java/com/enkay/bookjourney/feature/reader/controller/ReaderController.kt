@@ -1,6 +1,6 @@
 package com.enkay.bookjourney.feature.reader.controller
 
-import android.util.Log
+
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -53,10 +53,6 @@ class ReaderController @Inject constructor() {
 
         frozen = false
 
-        Log.d(
-            "BOOKJOURNEY",
-            "Session started. startPage=$sessionStartPage"
-        )
     }
 
     fun attachNavigator(
@@ -74,29 +70,26 @@ class ReaderController @Inject constructor() {
 
                 // 1. Try to get the explicit position provided by the EPUB/Readium
                 // If it exists, it's an Int (1-based index).
-                val position = locator.locations.position
+                val progression =
+                    locator.locations.totalProgression
+                        ?: return@collectLatest
 
-                val page = if (position != null) {
-                    // We have an exact page number!
-                    position
-                } else {
-                    // Fallback to math if position is null
-                    val progression = locator.locations.totalProgression ?: return@collectLatest
 
-                    // Correct Formula:
-                    // (progression * (totalPages - 1)) maps 0.0 -> 0 and 1.0 -> totalPages-1
-                    // Adding 1 at the end converts the 0-based result to a 1-based page number.
-                    ((progression * (totalPages - 1)).roundToInt() + 1)
-                }
+                val page =
+                    (progression * (totalPages - 1))
+                        .roundToInt() + 1
 
                 // 2. Coerce to valid range
-                val coercedPage = page.coerceIn(1, totalPages)
+                val coercedPage =
+                    page.coerceIn(
+                        1,
+                        totalPages
+                    )
 
                 // 3. Robust "Fake Reset" check
                 // If we suddenly report page 1 while deep in the book,
                 // it's almost certainly a navigation flicker.
                 if (coercedPage == 1 && sessionCurrentPage > (totalPages / 2)) {
-                    Log.d("BOOKJOURNEY", "Ignoring fake locator reset")
                     return@collectLatest
                 }
 
@@ -107,11 +100,6 @@ class ReaderController @Inject constructor() {
     }
 
     fun detachNavigator() {
-
-        Log.d(
-            "BOOKJOURNEY",
-            "Detach navigator"
-        )
 
         locatorJob?.cancel()
 
@@ -125,6 +113,9 @@ class ReaderController @Inject constructor() {
          */
     }
 
+    fun getStartPage(): Int =
+        sessionStartPage
+
     fun observeLocator(
         callback: suspend (Locator) -> Unit
     ) {
@@ -135,12 +126,9 @@ class ReaderController @Inject constructor() {
     fun pagesRead(): Int {
 
         val pages =
-            kotlin.math.abs(sessionCurrentPage - sessionStartPage)
-
-        Log.d(
-            "BOOKJOURNEY",
-            "Start=$sessionStartPage Current=$sessionCurrentPage PagesRead=$pages"
-        )
+            kotlin.math.abs(
+                sessionCurrentPage - sessionStartPage
+            ) + 1
 
         return pages
     }

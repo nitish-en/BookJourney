@@ -4,13 +4,13 @@ data class ReaderPreferences(
 
     val fontScale: Float = 1f,
 
-    val lineHeight: Double = 1.7,
+    val lineHeight: Double = 1.6,
 
-    val wordSpacing: Double = 1.0,
+    //val margin: Double = 20.0,
 
-    val letterSpacing: Double = 0.0,
+    val paragraphSpacing: Double = 1.2,
 
-    val margin: Double = 20.0,
+    val paragraphIndent: Double = 1.5,
 
     val publisherStyles: Boolean = false,
 

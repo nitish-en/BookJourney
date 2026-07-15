@@ -1,7 +1,7 @@
 package com.enkay.bookjourney.feature.reader.viewmodel
 
 
-import android.util.Log
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.enkay.bookjourney.domain.model.ReadingDirection
@@ -20,10 +20,12 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import org.readium.r2.shared.publication.Locator
 import com.enkay.bookjourney.feature.reader.controller.ReaderController
+import com.enkay.bookjourney.feature.reader.settings.ReaderSettingsDataStore
 import com.enkay.bookjourney.feature.reader.theme.ReaderTheme
 import org.readium.r2.navigator.epub.EpubNavigatorFragment
 import org.readium.r2.navigator.epub.EpubPreferences
 import org.readium.r2.shared.ExperimentalReadiumApi
+import android.graphics.Color as AndroidColor
 
 
 @HiltViewModel
@@ -32,7 +34,8 @@ class ReaderViewModel @Inject constructor(
     private val repository: ReaderRepository,
     private val getBook: GetBookUseCase,
     private val controller: ReaderController,
-    private val recordReadingSession: RecordReadingSessionUseCase
+    private val recordReadingSession: RecordReadingSessionUseCase,
+    private val settingsStore: ReaderSettingsDataStore
 
     ) : ViewModel() {
 
@@ -41,7 +44,6 @@ class ReaderViewModel @Inject constructor(
 
     private val _loading = MutableStateFlow(false)
     val loading = _loading.asStateFlow()
-
 
     private val _error = MutableStateFlow<String?>(null)
     val error = _error.asStateFlow()
@@ -53,6 +55,25 @@ class ReaderViewModel @Inject constructor(
         controller.setTapListener {
 
             onReaderTapped()
+
+        }
+
+
+        viewModelScope.launch {
+
+            settingsStore.settings.collect { saved ->
+
+
+                _readerUiState.value =
+
+                    _readerUiState.value.copy(
+
+                        preferences = saved
+
+                    )
+
+
+            }
 
         }
 
@@ -162,6 +183,8 @@ class ReaderViewModel @Inject constructor(
 
         controller.attachNavigator(navigator)
 
+        applyReaderSettings()
+
         val listener = BookJourneyInputListener(
 
             onPrevious = {
@@ -221,7 +244,7 @@ class ReaderViewModel @Inject constructor(
 
                 bookId = book.id,
 
-                startPage = book.currentPage - pagesRead,
+                startPage = controller.getStartPage(),
 
                 endPage = controller.getCurrentPage(),
 
@@ -287,36 +310,70 @@ class ReaderViewModel @Inject constructor(
 
     fun updateFontScale(value: Float) {
 
-        _readerUiState.value =
-            _readerUiState.value.copy(
 
-                preferences =
-                    _readerUiState.value.preferences.copy(
+        val newPreferences =
 
-                        fontScale = value
+            readerUiState.value.preferences.copy(
 
-                    )
+                fontScale = value
 
             )
 
+
+        _readerUiState.value =
+
+            _readerUiState.value.copy(
+
+                preferences = newPreferences
+
+            )
+
+
         applyReaderSettings()
+
+
+        viewModelScope.launch {
+
+            settingsStore.save(
+                newPreferences
+            )
+
+        }
+
     }
 
     fun updateTheme(theme: ReaderTheme) {
 
-        _readerUiState.value =
-            _readerUiState.value.copy(
 
-                preferences =
-                    _readerUiState.value.preferences.copy(
+        val newPreferences =
 
-                        theme = theme
+            readerUiState.value.preferences.copy(
 
-                    )
+                theme = theme
 
             )
 
+
+        _readerUiState.value =
+
+            _readerUiState.value.copy(
+
+                preferences = newPreferences
+
+            )
+
+
         applyReaderSettings()
+
+
+        viewModelScope.launch {
+
+            settingsStore.save(
+                newPreferences
+            )
+
+        }
+
     }
 
     private val _exitRequested =
@@ -356,18 +413,51 @@ class ReaderViewModel @Inject constructor(
     @OptIn(ExperimentalReadiumApi::class)
     fun applyReaderSettings() {
 
-        val state = readerUiState.value.preferences
+        val preferences =
+            readerUiState.value.preferences
+
+        val theme =
+            preferences.theme
 
 
         controller.submitPreferences(
 
             EpubPreferences(
 
-                fontSize = state.fontScale.toDouble(),
+                fontSize =
+                    preferences.fontScale.toDouble(),
 
-                lineHeight = state.lineHeight,
+                lineHeight =
+                    preferences.lineHeight,
 
-                pageMargins = state.margin
+                paragraphSpacing =
+                    preferences.paragraphSpacing,
+
+                paragraphIndent =
+                    preferences.paragraphIndent,
+
+                publisherStyles =
+                    false,
+
+                backgroundColor =
+                    org.readium.r2.navigator.preferences.Color(
+                        AndroidColor.argb(
+                            (theme.background.alpha * 255).toInt(),
+                            (theme.background.red * 255).toInt(),
+                            (theme.background.green * 255).toInt(),
+                            (theme.background.blue * 255).toInt()
+                        )
+                    ),
+
+                textColor =
+                    org.readium.r2.navigator.preferences.Color(
+                        AndroidColor.argb(
+                            (theme.text.alpha * 255).toInt(),
+                            (theme.text.red * 255).toInt(),
+                            (theme.text.green * 255).toInt(),
+                            (theme.text.blue * 255).toInt()
+                        )
+                    )
 
             )
 

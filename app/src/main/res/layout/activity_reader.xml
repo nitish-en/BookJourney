@@ -12,6 +12,16 @@
         android:layout_height="match_parent"
         android:background="@drawable/paper_background"/>
 
+    <ImageView
+        android:id="@+id/paperTexture"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="image"
+        android:src="@drawable/paper_texture"
+        android:scaleType="centerCrop"
+        android:visibility="visible"
+        android:alpha="0.25"/>
+
     <androidx.compose.ui.platform.ComposeView
         android:id="@+id/readerOverlay"
         android:layout_width="match_parent"
