@@ -6,8 +6,12 @@ import com.enkay.bookjourney.domain.model.AddBook
 import com.enkay.bookjourney.domain.model.BookFileType
 import com.enkay.bookjourney.domain.repository.EpubMetadataExtractor
 import javax.inject.Inject
+import com.enkay.bookjourney.domain.usecase.reader.CopyBookToStorageUseCase
+
 
 class ImportEpubUseCase @Inject constructor(
+
+    private val copyBookToStorageUseCase: CopyBookToStorageUseCase,
 
     private val extractor: EpubMetadataExtractor,
 
@@ -23,15 +27,18 @@ class ImportEpubUseCase @Inject constructor(
 
     ) {
 
-        val metadata =
+        val localFile =
 
-            extractor.extract(
+            copyBookToStorageUseCase(
 
                 context,
 
                 uri
 
             )
+
+        val metadata =
+            extractor.extract(localFile)
 
         addBookUseCase(
 
@@ -41,13 +48,13 @@ class ImportEpubUseCase @Inject constructor(
 
                 author = metadata.author,
 
-                totalPages = 0,
+                totalPages = metadata.totalPages,
 
                 coverImage = null,
 
                 fileType = BookFileType.EPUB,
 
-                documentUri = uri.toString(),
+                documentUri = localFile.absolutePath,
 
                 lastReadingLocation = null
 

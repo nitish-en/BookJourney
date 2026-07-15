@@ -20,7 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.enkay.bookjourney.core.design.component.AuthenticationHeader
 import com.enkay.bookjourney.core.design.component.BookJourneyTextField
 import com.enkay.bookjourney.feature.authentication.ui.event.LoginUiEvent

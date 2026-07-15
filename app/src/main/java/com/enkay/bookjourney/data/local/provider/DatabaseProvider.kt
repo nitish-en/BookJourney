@@ -20,7 +20,6 @@ object DatabaseProvider {
                 BookJourneyDatabase::class.java,
                 "book_journey.db"
             )
-                .fallbackToDestructiveMigration(false)
                 .build()
 
             INSTANCE = instance

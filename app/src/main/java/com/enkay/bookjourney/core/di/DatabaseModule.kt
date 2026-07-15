@@ -31,7 +31,6 @@ object DatabaseModule {
             "book_journey.db"
         )
             .addMigrations(MIGRATION_1_2)
-            .fallbackToDestructiveMigration(false)
             .build()
 
     }

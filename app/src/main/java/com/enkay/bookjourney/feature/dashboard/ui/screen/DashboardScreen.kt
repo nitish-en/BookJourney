@@ -1,5 +1,6 @@
 package com.enkay.bookjourney.feature.dashboard.ui.screen
 
+import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -29,8 +30,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalContext
+import com.enkay.bookjourney.domain.model.Book
+import com.enkay.bookjourney.domain.model.BookFileType
 import com.enkay.bookjourney.feature.dashboard.ui.component.ContinueReadingCard
-
+import com.enkay.bookjourney.feature.reader.ui.ReaderActivity
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -39,7 +43,7 @@ fun DashboardScreen(
 
     onLibraryClick: () -> Unit,
 
-    onContinueReadingClick: (Long) -> Unit = {},
+    onContinueReadingClick: (Book) -> Unit = {},
 
     onJournalClick: () -> Unit = {},
 
@@ -48,6 +52,8 @@ fun DashboardScreen(
     onSettingsClick: () -> Unit
 
 ) {
+
+    val context = LocalContext.current
 
     val viewModel: DashboardViewModel =
         hiltViewModel()
@@ -181,7 +187,22 @@ fun DashboardScreen(
 
                     onClick = {
 
-                        onContinueReadingClick(book.id)
+                        if (book.fileType == BookFileType.EPUB) {
+
+                            val intent = Intent(
+                                context,
+                                ReaderActivity::class.java
+                            )
+
+                            intent.putExtra("bookId", book.id)
+
+                            context.startActivity(intent)
+
+                        } else {
+
+                            onContinueReadingClick(book)
+
+                        }
 
                     }
 

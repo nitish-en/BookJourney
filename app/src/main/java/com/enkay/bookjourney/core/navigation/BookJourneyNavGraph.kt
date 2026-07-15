@@ -1,5 +1,6 @@
 package com.enkay.bookjourney.core.navigation
 
+
 import androidx.compose.runtime.*
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavType
@@ -75,15 +76,15 @@ fun BookJourneyNavGraph() {
                 onLibraryClick = {
                     navController.navigate(Routes.LIBRARY)
                 },
-                onContinueReadingClick = { bookId ->
+
+                onContinueReadingClick = { book ->
 
                     navController.navigate(
-
-                        Routes.readBook(bookId)
-
+                        Routes.bookDetails(book.id)
                     )
 
                 },
+
                 onJournalClick = {},
 
                 onStatisticsClick = {
@@ -166,8 +167,7 @@ fun BookJourneyNavGraph() {
 
             BookDetailsScreen(
 
-                uiState =
-                    viewModel.uiState.collectAsState().value,
+                uiState = viewModel.uiState.collectAsState().value,
 
                 onEditClick = { id ->
 
@@ -360,6 +360,39 @@ fun BookJourneyNavGraph() {
                 }
 
             )
+
+        }
+
+        composable(
+
+            route = Routes.READER,
+
+            arguments = listOf(
+
+                navArgument("bookId") {
+
+                    type = NavType.LongType
+
+                }
+
+            )
+
+        ) {
+
+            val id =
+                it.arguments!!.getLong("bookId")
+
+/*            ReaderScreen(
+
+                bookId = id,
+
+                onBack = {
+
+                    navController.popBackStack()
+
+                }
+
+            )*/
 
         }
     }

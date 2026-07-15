@@ -35,8 +35,13 @@ object Routes {
     fun readBook(bookId: Long): String =
         "read_book/$bookId"
 
+
     const val STATISTICS = "statistics"
 
     const val DROPPED_BOOKS = "dropped_books"
+
+    const val READER = "reader/{bookId}"
+
+    fun reader(bookId: Long) = "reader/$bookId"
 
 }

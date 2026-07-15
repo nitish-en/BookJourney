@@ -20,6 +20,12 @@ import com.enkay.bookjourney.feature.library.ui.component.StatisticRow
 import kotlin.math.roundToInt
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
+import com.enkay.bookjourney.domain.model.BookFileType
+import com.enkay.bookjourney.feature.reader.ui.ReaderActivity
+
+
 
 
 @Composable
@@ -34,6 +40,8 @@ fun BookDetailsScreen(
 ){
 
     val book = uiState.book
+    val context = LocalContext.current
+
 
     if (book == null) {
         Box(
@@ -157,7 +165,39 @@ fun BookDetailsScreen(
 
                     onClick = {
 
-                        onReadClick(book.id)
+                        when (book.fileType) {
+
+                            BookFileType.MANUAL -> {
+
+                                onReadClick(book.id)
+
+                            }
+
+                            BookFileType.EPUB -> {
+
+                                val intent = Intent(
+                                    context,
+                                    ReaderActivity::class.java
+                                )
+
+                                intent.putExtra(
+                                    "bookId",
+                                    book.id
+                                )
+
+                                context.startActivity(intent)
+
+                            }
+
+                            BookFileType.PDF -> {
+
+                                // PDF reader will be added later.
+                                // For now treat it like a manual book.
+                                onReadClick(book.id)
+
+                            }
+
+                        }
 
                     },
 
@@ -165,7 +205,17 @@ fun BookDetailsScreen(
 
                 ) {
 
-                    Text("Read Book")
+                    Text(
+                        when (book.fileType) {
+
+                            BookFileType.MANUAL -> "Continue Physical Reading"
+
+                            BookFileType.EPUB -> "Read eBook"
+
+                            BookFileType.PDF -> "Read PDF"
+
+                        }
+                    )
 
                 }
 

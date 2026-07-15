@@ -1,29 +1,54 @@
 package com.enkay.bookjourney.feature.reader.data.parser
 
-import android.content.Context
-import android.net.Uri
-import com.enkay.bookjourney.feature.reader.data.parser.EpubMetadata
+import com.enkay.bookjourney.domain.model.EpubMetadata
 import com.enkay.bookjourney.domain.repository.EpubMetadataExtractor
+import com.enkay.bookjourney.feature.reader.bridge.ReadiumManager
+import org.readium.r2.shared.publication.services.positions
+import java.io.File
 import javax.inject.Inject
 
-class ReadiumEpubMetadataExtractor @Inject constructor() :
-    EpubMetadataExtractor {
+class ReadiumEpubMetadataExtractor @Inject constructor(
+
+    private val readiumManager: ReadiumManager
+
+) : EpubMetadataExtractor {
 
     override suspend fun extract(
 
-        context: Context,
-
-        uri: Uri
+        file: File
 
     ): EpubMetadata {
 
-        // Real implementation will come later
+        val publication =
+            readiumManager.openPublication(file)
+
+        val metadata =
+            publication.metadata
 
         return EpubMetadata(
 
-            title = "Unknown Title",
+            title =
+                metadata.title
+                    ?: file.nameWithoutExtension,
 
-            author = "Unknown Author"
+            author =
+                metadata.authors
+                    .joinToString(", ") { it.name }
+                    .ifBlank { "Unknown Author" },
+
+            language =
+                metadata.languages.firstOrNull(),
+
+            publisher =
+                metadata.publishers
+                    .firstOrNull()
+                    ?.name,
+
+            coverImage = null,
+
+            coverPath = null,
+
+            totalPages = publication.positions().size
 
         )
 

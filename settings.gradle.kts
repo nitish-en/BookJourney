@@ -7,20 +7,24 @@ pluginManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
-        mavenCentral()
         gradlePluginPortal()
-    }
-}
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-}
-dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-    repositories {
-        google()
         mavenCentral()
     }
 }
 
-rootProject.name = "Book Journey"
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+
+    repositories {
+        mavenLocal()
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+        maven("https://s3.amazonaws.com/repo.commonsware.com")
+        maven("https://customers.pspdfkit.com/maven")
+    }
+}
+
+rootProject.name = "BookJourney"
+
 include(":app")

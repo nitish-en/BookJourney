@@ -6,6 +6,14 @@ data class EpubMetadata(
 
     val author: String,
 
-    val coverImage: ByteArray? = null
+    val language: String?,
+
+    val publisher: String?,
+
+    val coverImage: ByteArray?,
+
+    val coverPath: String?,
+
+    val totalPages: Int
 
 )
